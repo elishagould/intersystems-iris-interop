@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@intersystems/condition-editor": "file:../condition-editor",
+    "@intersystems/editor-workflows": "file:../editor-workflows",
     "@intersystems/interop-finder": "file:../finder",
     "@intersystems/iris-auth": "file:../iris-auth",
     "chevrotain": "^13.2.0",

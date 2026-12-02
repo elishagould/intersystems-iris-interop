@@ -8,15 +8,20 @@
   <link rel="stylesheet" href="./node_modules/@intersystems/iris-auth/index.css">
   <link rel="stylesheet" href="./node_modules/@intersystems/condition-editor/index.css">
   <link rel="stylesheet" href="./index.css">
+  <link rel="stylesheet" href="./node_modules/@intersystems/editor-workflows/index.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>DTL Editor</h1></div>
-    <div class="environment"><span id="environment"></span><span id="namespace"></span><div id="account"></div></div>
+  <header class="topbar editor-workflow-header">
+    <h1>DTL Editor</h1>
+    <div class="environment editor-workflow-identity" aria-label="Current environment and transformation">
+      <div class="editor-workflow-identity-item"><span>Environment</span><strong id="environment"></strong></div>
+      <div class="editor-workflow-identity-item"><span>Namespace</span><strong id="namespace"></strong></div>
+      <div class="editor-workflow-identity-item"><span>User</span><div id="account"></div></div>
+    </div>
   </header>
-  <div class="document-bar">
-    <div class="document-title"><span>Transformation</span><strong id="transform-name">No transformation selected</strong></div>
-    <div class="document-actions">
+  <div class="document-bar editor-workflow-commandbar">
+    <div class="document-title editor-workflow-title"><span>Transformation</span><strong id="transform-name">No transformation selected</strong></div>
+    <div class="document-actions editor-workflow-actions">
       <button id="undo" class="icon-button" type="button" title="Undo" aria-label="Undo" disabled></button>
       <button id="redo" class="icon-button" type="button" title="Redo" aria-label="Redo" disabled></button>
       <span class="divider" aria-hidden="true"></span>

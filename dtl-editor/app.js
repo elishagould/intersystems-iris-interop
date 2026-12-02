@@ -2,6 +2,8 @@ import { createFinder } from "./node_modules/@intersystems/interop-finder/index.
 import { createAuthenticator } from "./node_modules/@intersystems/iris-auth/index.js";
 import { createLoginController } from "./node_modules/@intersystems/iris-auth/login.js";
 import { createConditionEditor } from "./node_modules/@intersystems/condition-editor/view.js";
+import { createEditorWorkflow, isClassName } from "./node_modules/@intersystems/editor-workflows/index.js";
+import { createTransformTestDialog } from "./node_modules/@intersystems/editor-workflows/test-view.js";
 import { parser, conditionMetadata } from "./condition.js";
 import { createDtlApi } from "./api.js";
 import { setupWorkspaceSplitters } from "./layout.js";
@@ -13,13 +15,14 @@ const workspace = element("workspace");
 const openButton = element("open");
 const saveButton = element("save");
 const exportButton = element("export");
-const qualifiedClassPattern = /^%?[A-Za-z_][\w%]*(?:\.%?[A-Za-z_][\w%]*)+$/;
 let state;
 let segments;
 let pathsBySide;
 let names = [];
 let request;
 let api;
+let workflow;
+let transformTestDialog;
 let login;
 let authenticator;
 let selectedEndpoint;
@@ -525,7 +528,7 @@ async function loadTransformation(name) {
   status.hidden = false;
   status.textContent = "Loading transformation...";
   try {
-    const definition = await api.definition(name, signal);
+    const definition = await workflow.open(name, signal);
     const nextSegments = await api.segments(definition, signal);
     if (signal.aborted) return;
     if (!Array.isArray(nextSegments.source) || !Array.isArray(nextSegments.target)) throw new TypeError("Invalid segment response.");
@@ -593,7 +596,7 @@ element("new-cancel").addEventListener("click", () => newDialog.close());
 newForm.addEventListener("submit", async event => {
   event.preventDefault();
   const name = newName.value.trim();
-  if (!qualifiedClassPattern.test(name)) { newError.textContent = "Enter a valid dotted transformation class name."; newError.hidden = false; return; }
+  if (!isClassName(name)) { newError.textContent = "Enter a valid dotted transformation class name."; newError.hidden = false; return; }
   if (names.includes(name)) { newError.textContent = "A transformation with that class name already exists."; newError.hidden = false; return; }
   const definition = {
     ClassName: name,
@@ -618,7 +621,7 @@ newForm.addEventListener("submit", async event => {
   if (targetDocType) definition.TargetDocType = targetDocType;
   newError.hidden = true;
   try {
-    const saved = await api.createDefinition(name, definition);
+    const saved = await workflow.create(name, definition);
     if (!names.includes(name)) names.push(name);
     const nextSegments = await api.segments(saved);
     activateTransformation(saved, nextSegments, name);
@@ -630,7 +633,7 @@ element("save").addEventListener("click", async () => {
   if (!state || state.definition.ReadOnly) return;
   const name = state.definition.ClassName;
   try {
-    const saved = await api.saveDefinition(name, structuredClone(state.definition));
+    const saved = await workflow.save(name, state.definition);
     if (saved) state.definition = saved;
     state.past = [];
     state.future = [];
@@ -652,7 +655,7 @@ element("save-as-cancel").addEventListener("click", () => saveAsDialog.close());
 saveAsForm.addEventListener("submit", async event => {
   event.preventDefault();
   const name = saveAsName.value.trim();
-  if (!qualifiedClassPattern.test(name)) { saveAsError.textContent = "Enter a valid dotted transformation class name."; saveAsError.hidden = false; return; }
+  if (!isClassName(name)) { saveAsError.textContent = "Enter a valid dotted transformation class name."; saveAsError.hidden = false; return; }
   if (names.includes(name)) { saveAsError.textContent = "A transformation with that class name already exists."; saveAsError.hidden = false; return; }
   const definition = structuredClone(state.definition);
   definition.ClassName = name;
@@ -660,7 +663,7 @@ saveAsForm.addEventListener("submit", async event => {
   definition.ReadOnly = 0;
   saveAsError.hidden = true;
   try {
-    const saved = await api.createDefinition(name, definition);
+    const saved = await workflow.saveAs(name, definition);
     if (!names.includes(name)) names.push(name);
     const nextSegments = await api.segments(saved);
     activateTransformation(saved, nextSegments, name);
@@ -670,14 +673,14 @@ saveAsForm.addEventListener("submit", async event => {
 
 async function runTransformOperation(operation) {
   if (!state) return;
-  status.textContent = `${operation === "compileDefinition" ? "Compiling" : "Testing"} ${state.definition.ClassName}...`;
+  status.textContent = `${operation === "compile" ? "Compiling" : "Testing"} ${state.definition.ClassName}...`;
   try {
-    const result = await api[operation](state.definition.ClassName, structuredClone(state.definition));
+    const result = await workflow[operation](state.definition.ClassName, state.definition);
     status.textContent = result?.message ?? `${operation === "compileDefinition" ? "Compile" : "Test"} request completed.`;
   } catch (error) { status.textContent = error.message; }
 }
-element("compile").addEventListener("click", () => runTransformOperation("compileDefinition"));
-element("test").addEventListener("click", () => runTransformOperation("testDefinition"));
+element("compile").addEventListener("click", () => runTransformOperation("compile"));
+element("test").addEventListener("click", () => transformTestDialog?.open(state?.definition.ClassName));
 
 transformFinder = createFinder(document, {
   title: "Select Transformation",
@@ -745,6 +748,19 @@ try {
     window.addEventListener("pagehide", event => { if (!event.persisted) { login.destroy(); authenticator.dispose(); } }, { once: true });
   }
   api = createDtlApi({ apiBase: apiBase.href, namespace: namespace.trim() }, { fetchImpl });
+  workflow = createEditorWorkflow({
+    load: (name, signal) => api.definition(name, signal),
+    put: (name, definition, signal) => api.saveDefinition(name, definition, signal),
+    post: (name, definition, signal) => api.createDefinition(name, definition, signal),
+    compile: (name, definition, signal) => api.compileDefinition(name, definition, signal),
+    getTestCase: (name, signal) => api.testCase(name, signal),
+    test: (name, payload, signal) => api.testDefinition(name, payload, signal)
+  });
+  transformTestDialog = createTransformTestDialog(document, {
+    getTestCase: (name, signal) => workflow.getTestCase(name, signal),
+    runTest: (name, payload, signal) => workflow.test(name, payload, signal)
+  });
+  document.body.append(transformTestDialog.element);
   element("environment").textContent = location.host;
   element("namespace").textContent = namespace.trim();
   const response = await api.transforms();

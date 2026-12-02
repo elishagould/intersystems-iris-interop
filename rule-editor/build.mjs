@@ -10,6 +10,8 @@ const runtimeFiles = [
   "node_modules/@intersystems/condition-editor/parser.js",
   "node_modules/@intersystems/condition-editor/model.js",
   "node_modules/@intersystems/condition-editor/view.js",
+  "node_modules/@intersystems/editor-workflows/index.js",
+  "node_modules/@intersystems/editor-workflows/index.css",
   "node_modules/@intersystems/interop-finder/index.js",
   "node_modules/@intersystems/interop-finder/model.js",
   "node_modules/@intersystems/interop-finder/index.css",

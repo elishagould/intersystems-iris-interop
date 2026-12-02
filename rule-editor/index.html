@@ -9,19 +9,20 @@
   <link rel="stylesheet" href="./node_modules/@intersystems/interop-finder/index.css">
   <link rel="stylesheet" href="./node_modules/@intersystems/iris-auth/index.css">
   <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./node_modules/@intersystems/editor-workflows/index.css">
 </head>
 <body>
-  <header class="preview-header">
+  <header class="preview-header editor-workflow-header">
     <h1>Rule Editor <span>V2</span></h1>
-    <div class="preview-identity" aria-label="Current environment and rule">
-      <div class="preview-identity-item"><span>Environment</span><strong id="api-environment"></strong></div>
-      <div class="preview-identity-item"><span>Namespace</span><strong id="api-namespace">API</strong></div>
-      <div class="preview-identity-item preview-user"><span>User</span><div id="authentication-status" aria-label="Account"></div></div>
+    <div class="preview-identity editor-workflow-identity" aria-label="Current environment and rule">
+      <div class="preview-identity-item editor-workflow-identity-item"><span>Environment</span><strong id="api-environment"></strong></div>
+      <div class="preview-identity-item editor-workflow-identity-item"><span>Namespace</span><strong id="api-namespace">API</strong></div>
+      <div class="preview-identity-item preview-user editor-workflow-identity-item"><span>User</span><div id="authentication-status" aria-label="Account"></div></div>
     </div>
   </header>
-  <div class="preview-commandbar" role="group" aria-label="Rule commands">
-    <div class="preview-current-rule"><span>Rule</span><strong id="current-rule-name">No rule selected</strong></div>
-    <div class="preview-primary-actions">
+  <div class="preview-commandbar editor-workflow-commandbar" role="group" aria-label="Rule commands">
+    <div class="preview-current-rule editor-workflow-title"><span>Rule</span><strong id="current-rule-name">No rule selected</strong></div>
+    <div class="preview-primary-actions editor-workflow-actions">
       <button id="new-business-rule" class="editor-new-command" type="button" disabled>New</button>
       <div id="business-rule-picker" class="business-rule-picker">
         <label class="visually-hidden" for="business-rule">Business rule</label>

@@ -1,0 +1,8 @@
+{
+  "compileStatus": 0,
+  "extras": "{}",
+  "supported": [
+    "HL7 input"
+  ],
+  "inputMessage": "MSH|^~\\&|DEMO|SOURCE|DEMO|TARGET|202612020000||ADT^A01|DTLTEST|P|2.6\r\nPID|1||DEMO-PATIENT||SAMPLE^PATIENT"
+}

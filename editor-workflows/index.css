@@ -1,0 +1,53 @@
+.editor-workflow-header { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 12px 28px; border-top: 3px solid #286650; border-bottom: 1px solid #dce3de; background: #f3f6f4; }
+.editor-workflow-header h1 { margin: 0; color: #263d33; font-size: 22px; font-weight: 600; }
+.editor-workflow-header h1 span { margin-left: 4px; color: #688377; font-size: 15px; }
+.editor-workflow-identity { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 24px; min-width: 0; }
+.editor-workflow-identity-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.editor-workflow-identity-item > span { color: #66776e; font-size: 10px; }
+.editor-workflow-identity-item > strong { max-width: 28rem; overflow: hidden; color: #263d33; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.editor-workflow-commandbar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 28px; border-bottom: 1px solid #dce3de; background: white; }
+.editor-workflow-title { display: flex; flex: 1 1 20rem; flex-direction: column; gap: 3px; min-width: 0; }
+.editor-workflow-title > span { color: #66776e; font-size: 10px; }
+.editor-workflow-title > strong { max-width: 38rem; overflow: hidden; color: #263d33; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.editor-workflow-actions { display: flex; flex: 0 1 auto; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.editor-class-identity { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.editor-class-identity[hidden] { display: none; }
+.editor-class-name { display: flex; flex-direction: column; gap: 7px; min-width: 0; font: 13px "Trebuchet MS", sans-serif; }
+.editor-class-name[hidden] { display: none; }
+.editor-class-name input { width: 100%; min-width: 0; padding: 7px 10px; border: 1px solid #bac9c0; border-radius: 4px; font: inherit; }
+.editor-transform-test-dialog { width: min(1120px, calc(100vw - 24px)); height: min(860px, calc(100dvh - 24px)); max-width: none; max-height: none; padding: 0; border: 1px solid #8da597; border-radius: 5px; color: #263d33; }
+.editor-transform-test-dialog::backdrop { background: #182b2459; }
+.editor-transform-test-dialog form { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.editor-transform-test-dialog h2 { flex: 0 0 auto; margin: 0; padding: 16px 20px; border-bottom: 1px solid #ccd7cf; font-size: 17px; }
+.editor-test-class, .editor-test-supported, .editor-test-status { flex: 0 0 auto; margin: 0; padding: 6px 16px; color: #607367; font-size: 12px; overflow-wrap: anywhere; }
+.editor-test-supported:empty { display: none; }
+.editor-test-status:empty { display: none; }
+.editor-test-field { display: flex; flex: 1 1 0; flex-direction: column; gap: 6px; min-height: 100px; min-width: 0; padding: 8px 16px; color: #53695e; font-size: 12px; font-weight: 600; }
+.editor-test-field textarea { flex: 1 1 auto; width: 100%; min-height: 80px; resize: vertical; padding: 10px; border: 1px solid #bac9c0; border-radius: 4px; background: white; color: #263d33; font: 12px/1.45 Consolas, monospace; white-space: pre; }
+.editor-test-field textarea[readonly] { background: #f3f6f4; }
+.editor-test-formatted { flex: 1 1 auto; width: 100%; min-height: 160px; overflow: auto; padding: 10px; border: 1px solid #bac9c0; border-radius: 4px; background: white; color: #263d33; font: 12px/1.45 "Trebuchet MS", sans-serif; }
+.editor-test-formatted table { max-width: 100%; border-collapse: collapse; margin: 0 0 10px; }
+.editor-test-formatted .EDIDocumentTable { width: max-content; min-width: 100%; font: 12px/1.4 "Trebuchet MS", sans-serif; }
+.editor-test-formatted .EDIDocumentTableRow:nth-child(even) { background: #f3f6f4; }
+.editor-test-formatted .EDIDocumentTableSegnum, .editor-test-formatted .EDIDocumentTableSegid { padding: 5px 7px; color: #61736b; white-space: nowrap; }
+.editor-test-formatted .EDIDocumentTableSegname { padding: 5px 8px; color: #245d74; font-weight: 700; white-space: nowrap; }
+.editor-test-formatted .EDISegmentsTable { border-collapse: collapse; }
+.editor-test-formatted .EDISegmentsTableValue, .editor-test-formatted .EDISegmentsTableEmptyfield, .editor-test-formatted .EDISegmentsTableSeparator { padding: 4px 5px; border: 1px solid #dce3de; white-space: pre; }
+.editor-test-formatted .EDISegmentsTableValue { color: #263d33; }
+.editor-test-formatted .EDISegmentsTableValue a, .editor-test-formatted .EDIDocumentTableSegname a { color: #17668a; text-decoration: underline; text-underline-offset: 2px; }
+.editor-test-formatted .EDISegmentsTableEmptyfield { color: #a4b0aa; }
+.editor-test-formatted .EDISegmentsTableSeparator { color: #9aa8a0; }
+.editor-test-outputs { display: grid; flex: 1 1 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+.editor-test-outputs > [hidden] { display: none; }
+.editor-test-actions { display: flex; flex: 0 0 auto; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid #ccd7cf; background: #f1f5f2; }
+.editor-test-button { min-height: 34px; padding: 5px 12px; border: 1px solid #aebfba; border-radius: 4px; background: white; color: #285d56; font-weight: 600; }
+.editor-test-run { border-color: #28665c; background: #28665c; color: white; }
+.editor-test-button:disabled { opacity: .5; }
+@media (max-width: 760px) {
+  .editor-workflow-header, .editor-workflow-commandbar { padding-right: 16px; padding-left: 16px; }
+  .editor-workflow-identity { justify-content: flex-start; gap: 12px 20px; }
+  .editor-workflow-title { flex-basis: 100%; }
+  .editor-workflow-actions { flex: 1 1 100%; align-items: flex-start; }
+  .editor-class-identity { grid-template-columns: minmax(0, 1fr); }
+  .editor-test-outputs { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+}

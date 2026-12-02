@@ -1,20 +1,11 @@
 import { createSchemaObject } from "./rule-assist.js";
+import { isClassName, joinClassName, splitClassName } from "../../node_modules/@intersystems/editor-workflows/index.js";
 
-const classPattern = /^[%A-Za-z_][\w%]*(?:\.[%A-Za-z_][\w%]*)+$/;
-
-export function splitRuleName(value) {
-  const index = value.lastIndexOf(".");
-  return { packageName: index >= 0 ? value.slice(0, index) : "", name: value.slice(index + 1) };
-}
-
-export function joinRuleName(packageName, name) {
-  const qualified = `${packageName.trim()}.${name.trim()}`;
-  if (!classPattern.test(qualified) || name.trim().includes(".")) throw new TypeError("Enter a valid package and a single class name.");
-  return qualified;
-}
+export const splitRuleName = splitClassName;
+export const joinRuleName = joinClassName;
 
 export function createNewRuleDefinition(assistant, { description = "", ruleType, contextClass }) {
-  if (!ruleType?.name || !classPattern.test(contextClass.trim())) throw new TypeError("Select a Rule Type and enter a valid context class.");
+  if (!ruleType?.name || !isClassName(contextClass.trim())) throw new TypeError("Select a Rule Type and enter a valid context class.");
   const definition = createSchemaObject(assistant, assistant);
   if (definition?.type !== "ruleDefinition" || !Array.isArray(definition.ruleSets)) throw new TypeError("RuleAssist must define a ruleDefinition with ruleSets.");
   definition.description = description;
@@ -32,7 +23,7 @@ export function createRuleExport(definition, { name, mode = "save", sourceName =
   }
   if (!["save", "saveAs", "new"].includes(mode)) throw new TypeError("Unknown save mode.");
   const ruleName = String(name ?? "").trim();
-  if (!classPattern.test(ruleName)) {
+  if (!isClassName(ruleName)) {
     throw new TypeError("Enter a valid dotted business rule class name.");
   }
   if (mode === "saveAs" && ruleName.toLowerCase() === String(sourceName).trim().toLowerCase()) {

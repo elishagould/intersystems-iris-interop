@@ -27,6 +27,36 @@ async function readBody(request) {
   return JSON.parse(text);
 }
 
+async function readFormData(request) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += Buffer.byteLength(chunk);
+    if (size > 4 * 1024 * 1024) throw new RangeError("Request body too large.");
+    chunks.push(chunk);
+  }
+  const contentType = request.headers["content-type"];
+  if (!contentType?.toLowerCase().startsWith("multipart/form-data;")) throw new TypeError("Expected multipart form data.");
+  const form = await new Response(Buffer.concat(chunks), { headers: { "Content-Type": contentType } }).formData();
+  const fields = {};
+  for (const [key, value] of form.entries()) {
+    if (typeof value !== "string") throw new TypeError("File uploads are not supported.");
+    fields[key] = value;
+  }
+  return fields;
+}
+
+async function readTestSample(namespace, name, method) {
+  try {
+    const suffix = method === "POST" ? ".post.json" : ".json";
+    const file = new URL(`${encodeURIComponent(namespace)}/dtl/test/${encodeURIComponent(name)}${suffix}`, fixtures);
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 export function createMockApi(apiBase = "/api/interop-editors/v6") {
   const prefix = `${new URL(apiBase, "http://localhost").pathname.replace(/\/+$/, "")}/`;
   return async (request, response) => {
@@ -39,8 +69,9 @@ export function createMockApi(apiBase = "/api/interop-editors/v6") {
       const route = parts.join("/");
       const post = ["sourcecontrol/menus", "sourcecontrol/status"].includes(route);
       const definitionRoute = parts[0] === "dtl" && parts.length === 2 && !["segments", "functions"].includes(parts[1]);
-      const operationRoute = parts[0] === "dtl" && parts.length === 3 && ["compile", "test"].includes(parts[2]);
-      const allowed = post ? ["POST"] : definitionRoute ? ["GET", "PUT", "POST"] : operationRoute ? ["POST"] : ["GET"];
+      const compileRoute = parts[0] === "dtl" && parts[1] === "compile" && parts.length === 3;
+      const testRoute = parts[0] === "dtl" && parts[1] === "test" && parts.length === 3;
+      const allowed = post ? ["POST"] : definitionRoute ? ["GET", "PUT", "POST"] : compileRoute ? ["PUT"] : testRoute ? ["GET", "POST"] : ["GET"];
       if (!allowed.includes(request.method)) { response.writeHead(405, { Allow: allowed.join(", ") }).end(); return true; }
       if (definitionRoute && ["PUT", "POST"].includes(request.method)) {
         const store = await namespaceData(namespace);
@@ -61,17 +92,43 @@ export function createMockApi(apiBase = "/api/interop-editors/v6") {
         response.writeHead(request.method === "POST" ? 201 : 200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(saved));
         return true;
       }
-      if (operationRoute) {
+      if (compileRoute) {
         const store = await namespaceData(namespace);
-        const name = parts[1];
-        if (!store.definitions.has(name)) { response.writeHead(404).end(JSON.stringify({ error: "Transformation not found." })); return true; }
-        const definition = await readBody(request);
-        if (definition?.ClassName !== name || !Array.isArray(definition.Actions)) {
-          response.writeHead(400).end(JSON.stringify({ error: "Invalid DTL definition." })); return true;
+        const name = parts[2];
+        const definition = store.definitions.get(name);
+        if (!definition) { response.writeHead(404).end(JSON.stringify({ error: "Transformation not found." })); return true; }
+        const result = { available: true, success: true, message: "Mock structural validation passed; no IRIS class was compiled." };
+        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(result));
+        return true;
+      }
+      if (testRoute) {
+        const store = await namespaceData(namespace);
+        const name = parts[2];
+        const definition = store.definitions.get(name);
+        if (!definition) { response.writeHead(404).end(JSON.stringify({ error: "Transformation not found." })); return true; }
+        const sample = await readTestSample(namespace, name, request.method);
+        if (request.method === "GET") {
+          if (sample) {
+            response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(sample));
+            return true;
+          }
+          const inputMessage = definition.SourceClass === "EnsLib.HL7.Segment"
+            ? "PID|1||DEMO-PATIENT||SAMPLE^PATIENT"
+            : definition.SourceClass === "EnsLib.HL7.Message"
+              ? "MSH|^~\\&|DEMO|SOURCE|DEMO|TARGET|202612020000||ADT^A01|DTLTEST|P|2.6\rPID|1||DEMO-PATIENT||SAMPLE^PATIENT"
+              : JSON.stringify({ sample: true });
+          const result = { compileStatus: 0, extras: "{}", supported: definition.SourceClass === "EnsLib.HL7.Message" ? ["HL7 input"] : ["Text input"], inputMessage };
+          response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(result));
+          return true;
         }
-        const result = parts[2] === "compile"
-          ? { available: true, success: true, message: "Mock structural validation passed; no IRIS class was compiled." }
-          : { available: false, success: false, message: "Transformation execution is not available in the mock preview." };
+        const { inputMessage, extras = "{}" } = await readFormData(request);
+        if (typeof inputMessage !== "string") { response.writeHead(400).end(JSON.stringify({ error: "inputMessage must be a string." })); return true; }
+        try { JSON.parse(extras); } catch { response.writeHead(400).end(JSON.stringify({ error: "extras must be valid JSON." })); return true; }
+        if (sample) {
+          response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(sample));
+          return true;
+        }
+        const result = { available: false, success: false, formatted: "", raw: inputMessage, message: "Transformation execution is not available in the mock preview." };
         response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }).end(JSON.stringify(result));
         return true;
       }

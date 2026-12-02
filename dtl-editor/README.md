@@ -68,10 +68,14 @@ existing rule-editor IRIS package does not yet include this DTL editor.
 
 This is an initial editor, not full parity with the legacy or native editors.
 New and Save As create a transformation with POST `/dtl/{className}`; Save
-updates it with PUT `/dtl/{className}`. Compile and Test call POST
-`/dtl/{className}/compile` and `/dtl/{className}/test`. The mock preview stores
-writes only in memory, performs structural validation for Compile, and does not
-execute transformations for Test. A live API must implement these routes before
-those operations are available against IRIS. Export JSON remains available as a
-local backup. Unknown fields in loaded action data are preserved, but the editor
-does not yet implement every DTL runtime action or lazy-loaded live subsegment.
+updates it with PUT `/dtl/{className}`. Compile uses a bodyless (zero-length)
+PUT to `/dtl/compile/{className}`. Test loads supported inputs with GET
+`/dtl/test/{className}` and posts multipart form-data fields `inputMessage` and
+`extras` to the same route; responses provide `formatted` and `raw` outputs. The
+formatted HTML is displayed in a sandboxed frame, while raw output remains text.
+mock preview stores writes only in memory, performs structural validation for
+Compile, and does not execute transformations for Test. A live API must
+implement these routes before those operations are available against IRIS.
+Export JSON remains available as a local backup. Unknown fields in loaded action
+data are preserved, but the editor does not yet implement every DTL runtime
+action or lazy-loaded live subsegment.

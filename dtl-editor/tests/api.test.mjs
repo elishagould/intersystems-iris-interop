@@ -13,7 +13,8 @@ test("DTL client uses v6 routes, segment queries and source-control POST bodies"
   await api.saveDefinition("Sample.Transform", { ClassName: "Sample.Transform", Actions: [] });
   await api.createDefinition("Sample.Copy", { ClassName: "Sample.Copy", Actions: [] });
   await api.compileDefinition("Sample.Transform", { ClassName: "Sample.Transform", Actions: [] });
-  await api.testDefinition("Sample.Transform", { ClassName: "Sample.Transform", Actions: [] });
+  await api.testCase("Sample.Transform");
+  await api.testDefinition("Sample.Transform", { inputMessage: "MSH|sample", extras: "{}" });
   await api.segments({ SourceClass: "EnsLib.HL7.Message", TargetClass: "EnsLib.HL7.Message", SourceDocType: "2.5:ADT_A01", TargetDocType: "2.3:ADT_A01" });
   await api.docTypes("EnsLib.HL7.Message");
   await api.functions();
@@ -27,19 +28,28 @@ test("DTL client uses v6 routes, segment queries and source-control POST bodies"
   assert.deepEqual(JSON.parse(calls[2].options.body), { ClassName: "Sample.Transform", Actions: [] });
   assert.equal(calls[3].url, "/api/interop-editors/v6/USER/dtl/Sample.Copy");
   assert.equal(calls[3].options.method, "POST");
-  assert.equal(calls[4].url, "/api/interop-editors/v6/USER/dtl/Sample.Transform/compile");
-  assert.equal(calls[5].url, "/api/interop-editors/v6/USER/dtl/Sample.Transform/test");
-  const segments = new URL(calls[6].url, "http://localhost");
+  assert.equal(calls[4].url, "/api/interop-editors/v6/USER/dtl/compile/Sample.Transform");
+  assert.equal(calls[4].options.method, "PUT");
+  assert.equal(calls[4].options.body, undefined);
+  assert.equal(calls[5].url, "/api/interop-editors/v6/USER/dtl/test/Sample.Transform");
+  assert.equal(calls[5].options.method, "GET");
+  assert.equal(calls[6].url, "/api/interop-editors/v6/USER/dtl/test/Sample.Transform");
+  assert.equal(calls[6].options.method, "POST");
+  assert.ok(calls[6].options.body instanceof FormData);
+  assert.equal(calls[6].options.body.get("inputMessage"), "MSH|sample");
+  assert.equal(calls[6].options.body.get("extras"), "{}");
+  assert.equal(calls[6].options.headers["Content-Type"], undefined);
+  const segments = new URL(calls[7].url, "http://localhost");
   assert.equal(segments.searchParams.get("msgClasses"), "EnsLib.HL7.Message,EnsLib.HL7.Message");
   assert.equal(segments.searchParams.get("docTypes"), "2.5:ADT_A01,2.3:ADT_A01");
   assert.equal(segments.searchParams.get("extraDetails"), "1");
-  assert.equal(calls[7].url, "/api/interop-editors/v6/USER/dtl/doc-types/EnsLib.HL7.Message");
-  assert.equal(calls[8].url, "/api/interop-editors/v6/USER/dtl/functions");
-  assert.equal(calls[9].url, "/api/interop-editors/v6/USER/lookup-tables");
-  assert.deepEqual(JSON.parse(calls[10].options.body), { parameters: ["main", "Sample.Transform.cls", ""] });
-  assert.deepEqual(JSON.parse(calls[11].options.body), { parameters: ["Sample.Transform.cls"] });
-  assert.equal(calls[10].options.method, "POST");
+  assert.equal(calls[8].url, "/api/interop-editors/v6/USER/dtl/doc-types/EnsLib.HL7.Message");
+  assert.equal(calls[9].url, "/api/interop-editors/v6/USER/dtl/functions");
+  assert.equal(calls[10].url, "/api/interop-editors/v6/USER/lookup-tables");
+  assert.deepEqual(JSON.parse(calls[11].options.body), { parameters: ["main", "Sample.Transform.cls", ""] });
+  assert.deepEqual(JSON.parse(calls[12].options.body), { parameters: ["Sample.Transform.cls"] });
   assert.equal(calls[11].options.method, "POST");
+  assert.equal(calls[12].options.method, "POST");
 });
 
 test("DTL client reports API failures", async () => {

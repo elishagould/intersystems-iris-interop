@@ -6,6 +6,7 @@ import { resolveApiConfig, resolveAuthenticationConfig } from "./packages/api/co
 import { createInteropApi, loadRuleResources } from "./packages/api/client.js";
 import { createNewRuleDialog } from "./packages/editor/new-view.js";
 import { createNewRuleDefinition, createRuleExport } from "./packages/editor/save.js";
+import { createEditorWorkflow } from "./node_modules/@intersystems/editor-workflows/index.js";
 import { createAuthenticator } from "./node_modules/@intersystems/iris-auth/index.js";
 import { createLoginController } from "./node_modules/@intersystems/iris-auth/login.js";
 
@@ -26,6 +27,7 @@ let activeRuleOption = -1;
 let openedRuleName;
 let pendingRuleName;
 let api;
+let workflow;
 let apiConfig;
 let ruleTypes = [];
 let ruleMetadata;
@@ -52,9 +54,8 @@ function render() {
 }
 
 async function persistBusinessRule(output, signal) {
-  if (output.method === "PUT") await api.updateRule(output.name, output.payload, signal);
-  else await api.createRule(output.name, output.payload, signal);
-  try { return await loadRuleResources(api, output.name, ruleTypes, signal); }
+  await workflow.write(output.method, output.name, output.payload, signal);
+  try { return await workflow.open(output.name, signal); }
   catch (error) { throw new Error(`Write completed, but the rule could not be reloaded. Refresh before retrying. ${error.message}`); }
 }
 
@@ -165,7 +166,7 @@ async function loadBusinessRule() {
   status.hidden = false;
   status.textContent = "Loading business rule...";
   try {
-    const resources = await loadRuleResources(api, name, ruleTypes, signal);
+    const resources = await workflow.open(name, signal);
     if (signal.aborted) return;
     schema = resources.assistant;
     ruleMetadata = resources;
@@ -220,6 +221,11 @@ try {
       if (!event.persisted) { loginController.destroy(); authenticator.dispose(); }
     }, { once: true });
   } else api = createInteropApi(apiConfig);
+  workflow = createEditorWorkflow({
+    load: (name, signal) => loadRuleResources(api, name, ruleTypes, signal),
+    put: (name, payload, signal) => api.updateRule(name, payload, signal),
+    post: (name, payload, signal) => api.createRule(name, payload, signal)
+  });
   document.querySelector("#api-environment").textContent = window.location.host;
   document.querySelector("#api-namespace").textContent = apiConfig.namespace;
   const [names, types] = await Promise.all([

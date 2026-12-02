@@ -1,0 +1,11 @@
+{
+  "name": "@intersystems/editor-workflows",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable class-name and document workflow helpers for interoperability editors",
+  "exports": {
+    ".": "./index.js",
+    "./test-view": "./test-view.js"
+  },
+  "files": ["index.js", "test-view.js", "index.css"]
+}

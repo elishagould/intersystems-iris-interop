@@ -54,8 +54,8 @@
 .editor-save-dialog h2 { flex: 0 0 auto; margin: 0; }
 .editor-save-name { display: flex; flex: 0 0 auto; flex-direction: column; gap: 7px; min-width: 0; font: var(--re-label-font-size) var(--re-font-family); }
 .editor-save-name[hidden] { display: none; }
-.editor-rule-identity { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
-.editor-rule-identity[hidden] { display: none; }
+.editor-class-identity { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.editor-class-identity[hidden] { display: none; }
 .editor-new-command { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: 1px solid #bac9c0; border-radius: 4px; background: white; color: #355b48; font: 13px "Trebuchet MS", sans-serif; cursor: pointer; }
 .editor-new-command:disabled { opacity: .5; cursor: default; }
 .editor-new-dialog { width: min(660px, calc(100vw - 32px)); }
@@ -64,7 +64,7 @@
 .editor-new-dialog input, .editor-new-dialog select, .editor-new-dialog textarea { width: 100%; max-width: 100%; min-width: 0; padding: 7px 10px; border: var(--re-border-width) solid #bac9c0; border-radius: var(--re-value-radius); font: var(--re-label-font-size) var(--re-font-family); }
 .editor-new-dialog textarea { resize: vertical; min-height: 60px; }
 .editor-new-dialog .editor-dialog-actions { margin-top: 0; }
-@media (max-width: 480px) { .editor-rule-identity { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .editor-class-identity { grid-template-columns: minmax(0, 1fr); } }
 .editor-save-name input { width: 100%; min-width: 0; padding: 7px 10px; border: var(--re-border-width) solid #bac9c0; border-radius: var(--re-value-radius); font: inherit; }
 .editor-save-destination { flex: 0 0 auto; margin: 0; font: var(--re-small-font-size) var(--re-code-font-family); overflow-wrap: anywhere; color: #607367; }
 .editor-save-json { display: block; flex: 1 1 auto; width: 100%; min-height: 120px; height: 50dvh; resize: none; padding: 12px; border: var(--re-border-width) solid #bac9c0; border-radius: var(--re-value-radius); background: #f7faf8; color: var(--re-text-color); font: var(--re-label-font-size)/var(--re-code-line-height) var(--re-code-font-family); white-space: pre; overflow: auto; }

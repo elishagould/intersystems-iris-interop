@@ -1,30 +1,7 @@
-import { createRuleExport, joinRuleName, splitRuleName } from "./save.js";
+import { createClassNameFields } from "../../node_modules/@intersystems/editor-workflows/index.js";
+import { createRuleExport } from "./save.js";
 
-export function createRuleNameFields(document, { prefix }) {
-  const element = document.createElement("div");
-  element.className = "editor-rule-identity";
-  const controls = {};
-  for (const key of ["Package", "Name"]) {
-    const label = document.createElement("label");
-    label.className = "editor-save-name";
-    const caption = document.createElement("span");
-    caption.textContent = key;
-    const input = document.createElement("input");
-    input.type = "text";
-    input.required = true;
-    input.autocomplete = "off";
-    input.spellcheck = false;
-    input.setAttribute("aria-label", `${prefix} ${key.toLowerCase()}`);
-    label.append(caption, input);
-    element.append(label);
-    controls[key.toLowerCase()] = input;
-  }
-  return {
-    element, ...controls,
-    set(value) { const parts = splitRuleName(value); controls.package.value = parts.packageName; controls.name.value = parts.name; },
-    get value() { return joinRuleName(controls.package.value, controls.name.value); }
-  };
-}
+export const createRuleNameFields = createClassNameFields;
 
 export function createRuleSaveDialog(document, { name, getDefinition, button, onSave, onSaved = () => {} }) {
   const view = document.defaultView;
