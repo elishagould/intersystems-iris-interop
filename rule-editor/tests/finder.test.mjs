@@ -5,7 +5,7 @@ import { createFinder } from "@intersystems/interop-finder";
 
 test("finder builds sorted package paths and preserves selectable leaves and prefixes", () => {
   const tree = createFinderTree(["USER.Rules.Second", "Other.Rule", "USER.Rules.First", "USER.Rules", "USER.Rules.First"]);
-  assert.deepEqual(finderChildren(tree).map(node => node.name), ["USER", "Other"]);
+  assert.deepEqual(finderChildren(tree).map(node => node.name), ["Other", "USER"]);
   const rules = tree.children.get("USER").children.get("Rules");
   assert.equal(rules.selectable, true);
   assert.deepEqual(finderChildren(rules).map(node => node.path), ["USER.Rules.First", "USER.Rules.Second"]);

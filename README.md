@@ -38,7 +38,7 @@ Run **Terminal > Run Task > Install Dependencies** once. Available tasks are:
 | Install Dependencies | Reproducible `npm ci` in the editor folder |
 | Build Static UI | Production browser assets in `rule-editor/dist/` (default build task) |
 | Test | Node test suite (default test task) |
-| Package for IRIS | IPM module directory and deployment ZIP in `rule-editor/artifacts/` |
+| Package for IRIS | Combined Rule Editor and DTL Editor IPM module directory and deployment ZIP in `rule-editor/artifacts/` |
 | DTL: Install Dependencies | Reproducible `npm ci` in the DTL editor folder |
 | DTL: Build Static UI | Production browser assets in `dtl-editor/dist/` |
 | DTL: Test | DTL API, draft model, preview and build tests |
@@ -67,13 +67,22 @@ launch configurations or commit them to runtime configuration.
 
 ## Build And Package
 
-The equivalent commands, from `rule-editor`, are:
+Build both browser applications, then package them together. From the repository root:
 
 ```powershell
+Push-Location rule-editor
 npm ci
 npm test
 npm run build
+Pop-Location
+Push-Location dtl-editor
+npm ci
+npm test
+npm run build
+Pop-Location
+Push-Location rule-editor
 npm run package:iris
+Pop-Location
 ```
 
 The package builder creates `artifacts/iris-interop-tools-0.1.0/` (an IPM/ZPM
@@ -86,12 +95,13 @@ $env:PACKAGE_VERSION = "1.2.3"
 npm run package:iris
 ```
 
-See [the installation guide](rule-editor/iris/README.md) for IPM and standalone
-installation commands. The package creates `/iris-tools/rule-editor`; it does
-not include an interoperability backend. IRIS must already expose the compatible
-interop-editors API. The package keeps authentication enabled and requires an
-explicit `$NAMESPACE` URL parameter rather than shipping a preview fallback.
-Node.js is needed only for development/building, not on the IRIS server.
+See [the installation guide](iris/README.md) for IPM and standalone installation
+commands. The package creates `/ui/interop/rule-editor` and
+`/ui/interop/dtl-editor`; it does not include an interoperability backend. IRIS
+must already expose the compatible v8 Rule Editor and v6 DTL Editor APIs. Both
+apps keep authentication enabled and require an explicit `$NAMESPACE` URL
+parameter rather than shipping a preview fallback. Node.js is needed only for
+development/building, not on the IRIS server.
 
 ## Dependencies
 

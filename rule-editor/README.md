@@ -2,7 +2,7 @@
 
 Standalone HTML building blocks and an in-memory sample editor. See the
 [repository setup guide](../README.md) for VS Code debugging, build tasks and
-GitHub Actions packaging, and the [IRIS installation guide](iris/README.md)
+GitHub Actions packaging, and the [IRIS installation guide](../iris/README.md)
 for IPM/ZPM and standalone installation.
 
 ## Local Preview

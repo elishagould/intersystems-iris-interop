@@ -14,6 +14,12 @@
         ServeFiles="1" Recurse="1"
         CookiePath="/ui/interop/rule-editor" UseCookies="2"
         PasswordAuthEnabled="1" UnauthenticatedEnabled="0" />
+      <CSPApplication Url="/ui/interop/dtl-editor"
+        SourcePath="/web/dtl-editor"
+        DeployPath="${cspdir}ui/interop/dtl-editor"
+        ServeFiles="1" Recurse="1"
+        CookiePath="/ui/interop/dtl-editor" UseCookies="2"
+        PasswordAuthEnabled="1" UnauthenticatedEnabled="0" />
     </Module>
   </Document>
 </Export>
