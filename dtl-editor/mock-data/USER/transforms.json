@@ -1,0 +1,10 @@
+{
+  "transforms": [
+    "Demo.HL7v26.HL7v23.ADTA01ToADTA01",
+    "Demo.HL7v26.HL7v23.ADTA01ToADTA02",
+    "Demo.HL7v26.HL7v23.ADTA01ToADTA03",
+    "Demo.HL7v231.HL7v231.ADTToADT",
+    "Demo.HL7v26.HL7v23.PIDToPID",
+    "Demo.EnsAlertToLogMessage"
+  ]
+}

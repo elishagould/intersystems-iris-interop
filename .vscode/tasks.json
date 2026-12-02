@@ -32,6 +32,30 @@
       "path": "rule-editor",
       "group": "build",
       "problemMatcher": []
+    },
+    {
+      "label": "DTL: Install Dependencies",
+      "type": "shell",
+      "command": "npm",
+      "args": ["ci"],
+      "options": { "cwd": "${workspaceFolder}/dtl-editor" },
+      "problemMatcher": []
+    },
+    {
+      "label": "DTL: Build Static UI",
+      "type": "npm",
+      "script": "build",
+      "path": "dtl-editor",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "DTL: Test",
+      "type": "npm",
+      "script": "test",
+      "path": "dtl-editor",
+      "group": "test",
+      "problemMatcher": []
     }
   ]
 }

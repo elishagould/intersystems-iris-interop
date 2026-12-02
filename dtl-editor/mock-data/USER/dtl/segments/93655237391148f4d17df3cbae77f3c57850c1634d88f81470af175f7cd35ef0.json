@@ -1,0 +1,77 @@
+{
+  "source": [
+    {
+      "name": "SourceConfigName",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false,
+      "desc": "Name of the business host that is sending the alert"
+    },
+    {
+      "name": "AlertText",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false,
+      "desc": "Text of the alert message"
+    },
+    {
+      "name": "AlertDestination",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false,
+      "desc": "Field for designating the external destination of this alert message"
+    },
+    {
+      "name": "AlertTime",
+      "type": "Ens.DataType.UTC",
+      "opt": 1,
+      "depr": false,
+      "desc": "Time at which the alert was created."
+    },
+    {
+      "name": "SessionId",
+      "type": "%Library.Integer",
+      "opt": 1,
+      "depr": false,
+      "desc": "The session in which the Alert occurred."
+    }
+  ],
+  "target": [
+    {
+      "name": "Message",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false
+    },
+    {
+      "name": "Level",
+      "type": "Demo.Audit.v020.Messages.LogLevel",
+      "opt": 1,
+      "depr": false
+    },
+    {
+      "name": "Exception",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false
+    },
+    {
+      "name": "Notes",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false
+    },
+    {
+      "name": "ApplicationName",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false
+    },
+    {
+      "name": "ApplicationVersion",
+      "type": "%Library.String",
+      "opt": 1,
+      "depr": false
+    }
+  ]
+}

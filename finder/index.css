@@ -1,0 +1,22 @@
+.finder-dialog { width: min(1050px, calc(100vw - 32px)); height: min(680px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 1px solid #9cadb5; border-radius: 4px; background: white; color: #23363a; font: 14px "Trebuchet MS", sans-serif; }
+.finder-dialog[open] { display: flex; flex-direction: column; }
+.finder-dialog::backdrop { background: #182b2459; }
+.finder-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #cbd6d6; }
+.finder-header h2 { margin: 0; color: #23363a; font-size: 18px; }
+.finder-header input { width: min(320px, 100%); min-width: 0; padding: 8px 10px; border: 1px solid #aebfc0; border-radius: 4px; font: inherit; }
+.finder-header input:focus-visible, .finder-entry:focus-visible, .finder-footer button:focus-visible { outline: 2px solid #286650; outline-offset: -2px; }
+.finder-columns { display: flex; flex: 1 1 auto; min-height: 0; overflow: auto; }
+.finder-column { flex: 0 0 240px; min-height: 100%; overflow-y: auto; border-right: 1px solid #cbd6d6; }
+.finder-entry { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 7px 10px; border: 0; background: white; color: #23363a; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.finder-entry:nth-child(even) { background: #f0f3f2; }
+.finder-entry:hover { background: #e1ebe7; }
+.finder-entry[aria-pressed="true"] { background: #356a79; color: white; }
+.finder-entry-arrow { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+.finder-status { margin: 0; padding: 10px 18px; color: #607367; }
+.finder-status[hidden] { display: none; }
+.finder-footer { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid #cbd6d6; background: #f3f6f4; }
+.finder-selection { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #53695e; font-size: 12px; }
+.finder-footer button { min-width: 76px; min-height: 34px; padding: 6px 12px; border: 1px solid #9cadb5; border-radius: 4px; background: white; color: #23363a; font: inherit; cursor: pointer; }
+.finder-footer .finder-confirm { border-color: #286650; background: #286650; color: white; }
+.finder-footer button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) { .finder-dialog { width: calc(100vw - 16px); height: calc(100dvh - 16px); } .finder-header input { width: 100%; } .finder-column { flex-basis: min(220px, 70vw); } }

@@ -1,0 +1,13 @@
+{
+  "name": "@intersystems/interop-finder",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable searchable package-path finder for interoperability tools",
+  "exports": {
+    ".": "./index.js",
+    "./model": "./model.js",
+    "./index.css": "./index.css"
+  },
+  "files": ["index.js", "model.js", "index.css"],
+  "engines": { "node": ">=20" }
+}

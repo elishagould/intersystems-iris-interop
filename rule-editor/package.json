@@ -12,6 +12,8 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@intersystems/condition-editor": "file:../condition-editor",
+    "@intersystems/interop-finder": "file:../finder",
     "@intersystems/iris-auth": "file:../iris-auth",
     "chevrotain": "^13.2.0",
     "lucide": "^1.72.0"

@@ -170,6 +170,9 @@ Choose a suggested name or type a full name and press Enter. Only an exact name
 from the returned business-rule list opens; case and surrounding whitespace are
 normalized to the listed spelling. Partial, unknown and empty names leave the
 current editor unchanged. Re-selecting the open rule does not discard its edits.
+The Open button opens the reusable [finder](../finder/README.md), where rule
+names can be filtered by search or browsed through their package path. Select a
+rule and confirm to open it; Cancel leaves the current editor unchanged.
 
 The editor supports
 selected-value editing, schema-aware Add, subtree Remove, undo/redo and a shared

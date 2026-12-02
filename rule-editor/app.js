@@ -1,5 +1,6 @@
 import { RuleEditorState } from "./packages/editor/model.js";
 import { mountRuleEditor } from "./packages/editor/index.js";
+import { createFinder } from "./node_modules/@intersystems/interop-finder/index.js";
 import { resolveBusinessRuleName } from "./packages/editor/rule-selection.js";
 import { resolveApiConfig, resolveAuthenticationConfig } from "./packages/api/config.js";
 import { createInteropApi, loadRuleResources } from "./packages/api/client.js";
@@ -244,11 +245,19 @@ try {
     onCreate: createBusinessRule, onCreated: installSavedRule
   });
   document.body.append(newDialog.element);
+  const ruleFinder = createFinder(document, {
+    title: "Open Business Rule", itemLabel: "Business rule",
+    onSelect(name) { businessRuleInput.value = name; loadBusinessRule(); }
+  });
+  document.body.append(ruleFinder.element);
   newRuleButton.prepend(window.lucide.createElement(window.lucide.FilePlus2, { width: 17, height: 17, "aria-hidden": "true" }));
   newRuleButton.disabled = !types.length;
   newRuleButton.addEventListener("click", () => newDialog.open());
   openRuleButton.disabled = !names.length;
-  openRuleButton.addEventListener("click", () => { loadBusinessRule(); businessRuleInput.reportValidity(); });
+  openRuleButton.addEventListener("click", () => {
+    closeBusinessRuleOptions();
+    ruleFinder.open(ruleNames, openedRuleName);
+  });
   ruleNames = names;
   businessRuleInput.disabled = false;
   businessRuleInput.value = apiConfig.rule ?? names[0] ?? "";

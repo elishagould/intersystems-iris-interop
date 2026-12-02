@@ -1,0 +1,3837 @@
+{
+  "source": [
+    {
+      "name": ":SetIDPID",
+      "type": "SI",
+      "opt": "O",
+      "desc": "Set ID - PID"
+    },
+    {
+      "children": [
+        {
+          "name": "IDNumber",
+          "type": "ST",
+          "desc": "ID Number"
+        },
+        {
+          "name": "IdentifierCheckDigit",
+          "type": "ST",
+          "desc": "Identifier Check Digit"
+        },
+        {
+          "name": "CheckDigitScheme",
+          "type": "ID",
+          "vals": "BCV,ISO,M10,M11,NPI",
+          "desc": "Check Digit Scheme"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningAuthority",
+          "type": "DS:2.6:HD",
+          "vals": "...",
+          "desc": "Assigning Authority"
+        },
+        {
+          "name": "IdentifierTypeCode",
+          "type": "ID",
+          "vals": "...,AM,AMA,AN,ANC,AND,ANON,ANT,APRN,BA,BC,BCT,BR,BRN,CC,CONM,CY,CZ,DDS,DEA,DFN,DI,DL,DN,DO,DP,DPM,DR,DS,EI,EN,ESN,FI,GI,GL,GN,HC,IND,JHN,LI,LN,LR,MA,MB,MC,MCD,MCN,MCR,MCT,MD,MI,MR,MRT,MS,NCT,NE,NH,NI,NII,NIIP,NNxxx,NP,NPI,OD,PA,PC,PCN,PE,PEN,PI,PN,PNT,PPIN,PPN,PRC,PRN,PT,QA,RI,RN,RPH,RR,RRI,RRP,SL,SN,SP,SR,SS,TAX,TN,TPR,U,UPIN,VN,VP,VS,WC,WCN,WP,XX",
+          "desc": "Identifier Type Code"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningFacility",
+          "type": "DS:2.6:HD",
+          "desc": "Assigning Facility"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DT",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningJurisdiction",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Jurisdiction"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningAgencyorDepartment",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Agency or Department"
+        }
+      ],
+      "name": ":PatientID",
+      "type": "DS:2.6:CX",
+      "opt": "B",
+      "desc": "Patient ID"
+    },
+    {
+      "children": [
+        {
+          "name": "IDNumber",
+          "type": "ST",
+          "desc": "ID Number"
+        },
+        {
+          "name": "IdentifierCheckDigit",
+          "type": "ST",
+          "desc": "Identifier Check Digit"
+        },
+        {
+          "name": "CheckDigitScheme",
+          "type": "ID",
+          "vals": "BCV,ISO,M10,M11,NPI",
+          "desc": "Check Digit Scheme"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningAuthority",
+          "type": "DS:2.6:HD",
+          "vals": "...",
+          "desc": "Assigning Authority"
+        },
+        {
+          "name": "IdentifierTypeCode",
+          "type": "ID",
+          "vals": "...,AM,AMA,AN,ANC,AND,ANON,ANT,APRN,BA,BC,BCT,BR,BRN,CC,CONM,CY,CZ,DDS,DEA,DFN,DI,DL,DN,DO,DP,DPM,DR,DS,EI,EN,ESN,FI,GI,GL,GN,HC,IND,JHN,LI,LN,LR,MA,MB,MC,MCD,MCN,MCR,MCT,MD,MI,MR,MRT,MS,NCT,NE,NH,NI,NII,NIIP,NNxxx,NP,NPI,OD,PA,PC,PCN,PE,PEN,PI,PN,PNT,PPIN,PPN,PRC,PRN,PT,QA,RI,RN,RPH,RR,RRI,RRP,SL,SN,SP,SR,SS,TAX,TN,TPR,U,UPIN,VN,VP,VS,WC,WCN,WP,XX",
+          "desc": "Identifier Type Code"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningFacility",
+          "type": "DS:2.6:HD",
+          "desc": "Assigning Facility"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DT",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningJurisdiction",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Jurisdiction"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningAgencyorDepartment",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Agency or Department"
+        }
+      ],
+      "name": ":PatientIdentifierList()",
+      "type": "DS:2.6:CX()",
+      "opt": "R",
+      "desc": "Patient Identifier List"
+    },
+    {
+      "children": [
+        {
+          "name": "IDNumber",
+          "type": "ST",
+          "desc": "ID Number"
+        },
+        {
+          "name": "IdentifierCheckDigit",
+          "type": "ST",
+          "desc": "Identifier Check Digit"
+        },
+        {
+          "name": "CheckDigitScheme",
+          "type": "ID",
+          "vals": "BCV,ISO,M10,M11,NPI",
+          "desc": "Check Digit Scheme"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningAuthority",
+          "type": "DS:2.6:HD",
+          "vals": "...",
+          "desc": "Assigning Authority"
+        },
+        {
+          "name": "IdentifierTypeCode",
+          "type": "ID",
+          "vals": "...,AM,AMA,AN,ANC,AND,ANON,ANT,APRN,BA,BC,BCT,BR,BRN,CC,CONM,CY,CZ,DDS,DEA,DFN,DI,DL,DN,DO,DP,DPM,DR,DS,EI,EN,ESN,FI,GI,GL,GN,HC,IND,JHN,LI,LN,LR,MA,MB,MC,MCD,MCN,MCR,MCT,MD,MI,MR,MRT,MS,NCT,NE,NH,NI,NII,NIIP,NNxxx,NP,NPI,OD,PA,PC,PCN,PE,PEN,PI,PN,PNT,PPIN,PPN,PRC,PRN,PT,QA,RI,RN,RPH,RR,RRI,RRP,SL,SN,SP,SR,SS,TAX,TN,TPR,U,UPIN,VN,VP,VS,WC,WCN,WP,XX",
+          "desc": "Identifier Type Code"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningFacility",
+          "type": "DS:2.6:HD",
+          "desc": "Assigning Facility"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DT",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningJurisdiction",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Jurisdiction"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningAgencyorDepartment",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Agency or Department"
+        }
+      ],
+      "name": ":AlternatePatientIDPID()",
+      "type": "DS:2.6:CX()",
+      "opt": "B",
+      "desc": "Alternate Patient ID - PID"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "name": "Surname",
+              "type": "ST",
+              "desc": "Surname"
+            },
+            {
+              "name": "OwnSurnamePrefix",
+              "type": "ST",
+              "desc": "Own Surname Prefix"
+            },
+            {
+              "name": "OwnSurname",
+              "type": "ST",
+              "desc": "Own Surname"
+            },
+            {
+              "name": "SurnamePrefixfromPartnerSpou",
+              "type": "ST",
+              "desc": "Surname Prefix from Partner/Spouse"
+            },
+            {
+              "name": "SurnamefromPartnerSpouse",
+              "type": "ST",
+              "desc": "Surname from Partner/Spouse"
+            }
+          ],
+          "name": "FamilyName",
+          "type": "DS:2.6:FN",
+          "desc": "Family Name"
+        },
+        {
+          "name": "GivenName",
+          "type": "ST",
+          "desc": "Given Name"
+        },
+        {
+          "name": "SecondandFurtherGivenNamesor",
+          "type": "ST",
+          "desc": "Second and Further Given Names or Initials Thereof"
+        },
+        {
+          "name": "Suffix",
+          "type": "ST",
+          "desc": "Suffix (e.g., JR or III)"
+        },
+        {
+          "name": "Prefix",
+          "type": "ST",
+          "desc": "Prefix (e.g., DR)"
+        },
+        {
+          "name": "Degree",
+          "type": "IS",
+          "vals": "AA,AAS,ABA,AE,AS,BA,BBA,BE,BFA,BN,BS,BSL,BSN,BT,CANP,CER,CMA,CNM,CNP,CNS,CPNP,CRN,DBA,DED,DIP,DO,EMT,EMTP,FPNP,HS,JD,MA,MBA,MCE,MD,MDA,MDI,ME,MED,MEE,MFA,MME,MS,MSL,MSN,MT,NG,NP,PA,PHD,PHE,PHS,PN,PharmD,RMA,RPH,SEC,TS",
+          "desc": "Degree (e.g., MD)"
+        },
+        {
+          "name": "NameTypeCode",
+          "type": "ID",
+          "vals": "A,B,C,D,I,K,L,M,N,P,R,S,T,U",
+          "desc": "Name Type Code"
+        },
+        {
+          "name": "NameRepresentationCode",
+          "type": "ID",
+          "vals": "A,I,P",
+          "desc": "Name Representation Code"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "NameContext",
+          "type": "DS:2.6:CWE",
+          "vals": "...",
+          "desc": "Name Context"
+        },
+        {
+          "children": [
+            {
+              "name": "RangeStartDateTime",
+              "type": "DTM",
+              "desc": "Range Start Date/Time"
+            },
+            {
+              "name": "RangeEndDateTime",
+              "type": "DTM",
+              "desc": "Range End Date/Time"
+            }
+          ],
+          "name": "NameValidityRange",
+          "type": "DS:2.6:DR",
+          "desc": "Name Validity Range"
+        },
+        {
+          "name": "NameAssemblyOrder",
+          "type": "ID",
+          "vals": "F,G",
+          "desc": "Name Assembly Order"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DTM",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "name": "ProfessionalSuffix",
+          "type": "ST",
+          "desc": "Professional Suffix"
+        }
+      ],
+      "name": ":PatientName()",
+      "type": "DS:2.6:XPN()",
+      "opt": "R",
+      "desc": "Patient Name"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "name": "Surname",
+              "type": "ST",
+              "desc": "Surname"
+            },
+            {
+              "name": "OwnSurnamePrefix",
+              "type": "ST",
+              "desc": "Own Surname Prefix"
+            },
+            {
+              "name": "OwnSurname",
+              "type": "ST",
+              "desc": "Own Surname"
+            },
+            {
+              "name": "SurnamePrefixfromPartnerSpou",
+              "type": "ST",
+              "desc": "Surname Prefix from Partner/Spouse"
+            },
+            {
+              "name": "SurnamefromPartnerSpouse",
+              "type": "ST",
+              "desc": "Surname from Partner/Spouse"
+            }
+          ],
+          "name": "FamilyName",
+          "type": "DS:2.6:FN",
+          "desc": "Family Name"
+        },
+        {
+          "name": "GivenName",
+          "type": "ST",
+          "desc": "Given Name"
+        },
+        {
+          "name": "SecondandFurtherGivenNamesor",
+          "type": "ST",
+          "desc": "Second and Further Given Names or Initials Thereof"
+        },
+        {
+          "name": "Suffix",
+          "type": "ST",
+          "desc": "Suffix (e.g., JR or III)"
+        },
+        {
+          "name": "Prefix",
+          "type": "ST",
+          "desc": "Prefix (e.g., DR)"
+        },
+        {
+          "name": "Degree",
+          "type": "IS",
+          "vals": "AA,AAS,ABA,AE,AS,BA,BBA,BE,BFA,BN,BS,BSL,BSN,BT,CANP,CER,CMA,CNM,CNP,CNS,CPNP,CRN,DBA,DED,DIP,DO,EMT,EMTP,FPNP,HS,JD,MA,MBA,MCE,MD,MDA,MDI,ME,MED,MEE,MFA,MME,MS,MSL,MSN,MT,NG,NP,PA,PHD,PHE,PHS,PN,PharmD,RMA,RPH,SEC,TS",
+          "desc": "Degree (e.g., MD)"
+        },
+        {
+          "name": "NameTypeCode",
+          "type": "ID",
+          "vals": "A,B,C,D,I,K,L,M,N,P,R,S,T,U",
+          "desc": "Name Type Code"
+        },
+        {
+          "name": "NameRepresentationCode",
+          "type": "ID",
+          "vals": "A,I,P",
+          "desc": "Name Representation Code"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "NameContext",
+          "type": "DS:2.6:CWE",
+          "vals": "...",
+          "desc": "Name Context"
+        },
+        {
+          "children": [
+            {
+              "name": "RangeStartDateTime",
+              "type": "DTM",
+              "desc": "Range Start Date/Time"
+            },
+            {
+              "name": "RangeEndDateTime",
+              "type": "DTM",
+              "desc": "Range End Date/Time"
+            }
+          ],
+          "name": "NameValidityRange",
+          "type": "DS:2.6:DR",
+          "desc": "Name Validity Range"
+        },
+        {
+          "name": "NameAssemblyOrder",
+          "type": "ID",
+          "vals": "F,G",
+          "desc": "Name Assembly Order"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DTM",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "name": "ProfessionalSuffix",
+          "type": "ST",
+          "desc": "Professional Suffix"
+        }
+      ],
+      "name": ":MothersMaidenName()",
+      "type": "DS:2.6:XPN()",
+      "opt": "O",
+      "desc": "Mother's Maiden Name"
+    },
+    {
+      "name": ":DateTimeofBirth",
+      "type": "DTM",
+      "opt": "O",
+      "desc": "Date/Time of Birth"
+    },
+    {
+      "name": ":AdministrativeSex",
+      "type": "IS",
+      "opt": "O",
+      "desc": "Administrative Sex"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "name": "Surname",
+              "type": "ST",
+              "desc": "Surname"
+            },
+            {
+              "name": "OwnSurnamePrefix",
+              "type": "ST",
+              "desc": "Own Surname Prefix"
+            },
+            {
+              "name": "OwnSurname",
+              "type": "ST",
+              "desc": "Own Surname"
+            },
+            {
+              "name": "SurnamePrefixfromPartnerSpou",
+              "type": "ST",
+              "desc": "Surname Prefix from Partner/Spouse"
+            },
+            {
+              "name": "SurnamefromPartnerSpouse",
+              "type": "ST",
+              "desc": "Surname from Partner/Spouse"
+            }
+          ],
+          "name": "FamilyName",
+          "type": "DS:2.6:FN",
+          "desc": "Family Name"
+        },
+        {
+          "name": "GivenName",
+          "type": "ST",
+          "desc": "Given Name"
+        },
+        {
+          "name": "SecondandFurtherGivenNamesor",
+          "type": "ST",
+          "desc": "Second and Further Given Names or Initials Thereof"
+        },
+        {
+          "name": "Suffix",
+          "type": "ST",
+          "desc": "Suffix (e.g., JR or III)"
+        },
+        {
+          "name": "Prefix",
+          "type": "ST",
+          "desc": "Prefix (e.g., DR)"
+        },
+        {
+          "name": "Degree",
+          "type": "IS",
+          "vals": "AA,AAS,ABA,AE,AS,BA,BBA,BE,BFA,BN,BS,BSL,BSN,BT,CANP,CER,CMA,CNM,CNP,CNS,CPNP,CRN,DBA,DED,DIP,DO,EMT,EMTP,FPNP,HS,JD,MA,MBA,MCE,MD,MDA,MDI,ME,MED,MEE,MFA,MME,MS,MSL,MSN,MT,NG,NP,PA,PHD,PHE,PHS,PN,PharmD,RMA,RPH,SEC,TS",
+          "desc": "Degree (e.g., MD)"
+        },
+        {
+          "name": "NameTypeCode",
+          "type": "ID",
+          "vals": "A,B,C,D,I,K,L,M,N,P,R,S,T,U",
+          "desc": "Name Type Code"
+        },
+        {
+          "name": "NameRepresentationCode",
+          "type": "ID",
+          "vals": "A,I,P",
+          "desc": "Name Representation Code"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "NameContext",
+          "type": "DS:2.6:CWE",
+          "vals": "...",
+          "desc": "Name Context"
+        },
+        {
+          "children": [
+            {
+              "name": "RangeStartDateTime",
+              "type": "DTM",
+              "desc": "Range Start Date/Time"
+            },
+            {
+              "name": "RangeEndDateTime",
+              "type": "DTM",
+              "desc": "Range End Date/Time"
+            }
+          ],
+          "name": "NameValidityRange",
+          "type": "DS:2.6:DR",
+          "desc": "Name Validity Range"
+        },
+        {
+          "name": "NameAssemblyOrder",
+          "type": "ID",
+          "vals": "F,G",
+          "desc": "Name Assembly Order"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DTM",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "name": "ProfessionalSuffix",
+          "type": "ST",
+          "desc": "Professional Suffix"
+        }
+      ],
+      "name": ":PatientAlias()",
+      "type": "DS:2.6:XPN()",
+      "opt": "B",
+      "desc": "Patient Alias"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":Race()",
+      "type": "DS:2.6:CWE()",
+      "opt": "O",
+      "desc": "Race"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "name": "StreetorMailingAddress",
+              "type": "ST",
+              "desc": "Street or Mailing Address"
+            },
+            {
+              "name": "StreetName",
+              "type": "ST",
+              "desc": "Street Name"
+            },
+            {
+              "name": "DwellingNumber",
+              "type": "ST",
+              "desc": "Dwelling Number"
+            }
+          ],
+          "name": "StreetAddress",
+          "type": "DS:2.6:SAD",
+          "desc": "Street Address"
+        },
+        {
+          "name": "OtherDesignation",
+          "type": "ST",
+          "desc": "Other Designation"
+        },
+        {
+          "name": "City",
+          "type": "ST",
+          "desc": "City"
+        },
+        {
+          "name": "StateorProvince",
+          "type": "ST",
+          "desc": "State or Province"
+        },
+        {
+          "name": "ZiporPostalCode",
+          "type": "ST",
+          "desc": "Zip or Postal Code"
+        },
+        {
+          "name": "Country",
+          "type": "ID",
+          "vals": "...",
+          "desc": "Country"
+        },
+        {
+          "name": "AddressType",
+          "type": "ID",
+          "vals": "B,BA,BDL,BI,BR,C,F,H,L,M,N,O,P,RH,S,SH,V",
+          "desc": "Address Type"
+        },
+        {
+          "name": "OtherGeographicDesignation",
+          "type": "ST",
+          "desc": "Other Geographic Designation"
+        },
+        {
+          "name": "CountyParishCode",
+          "type": "IS",
+          "vals": "...",
+          "desc": "County/Parish Code"
+        },
+        {
+          "name": "CensusTract",
+          "type": "IS",
+          "vals": "...",
+          "desc": "Census Tract"
+        },
+        {
+          "name": "AddressRepresentationCode",
+          "type": "ID",
+          "vals": "A,I,P",
+          "desc": "Address Representation Code"
+        },
+        {
+          "children": [
+            {
+              "name": "RangeStartDateTime",
+              "type": "DTM",
+              "desc": "Range Start Date/Time"
+            },
+            {
+              "name": "RangeEndDateTime",
+              "type": "DTM",
+              "desc": "Range End Date/Time"
+            }
+          ],
+          "name": "AddressValidityRange",
+          "type": "DS:2.6:DR",
+          "desc": "Address Validity Range"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DTM",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ExpirationReason",
+          "type": "DS:2.6:CWE",
+          "vals": "C,E,M,R",
+          "desc": "Expiration Reason"
+        },
+        {
+          "name": "TemporaryIndicator",
+          "type": "ID",
+          "vals": "N,Y",
+          "desc": "Temporary Indicator"
+        },
+        {
+          "name": "BadAddressIndicator",
+          "type": "ID",
+          "vals": "N,Y",
+          "desc": "Bad Address Indicator"
+        },
+        {
+          "name": "AddressUsage",
+          "type": "ID",
+          "vals": "C,M,V",
+          "desc": "Address Usage"
+        },
+        {
+          "name": "Addressee",
+          "type": "ST",
+          "desc": "Addressee"
+        },
+        {
+          "name": "Comment",
+          "type": "ST",
+          "desc": "Comment"
+        },
+        {
+          "name": "PreferenceOrder",
+          "type": "NM",
+          "desc": "Preference Order"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ProtectionCode",
+          "type": "DS:2.6:CWE",
+          "vals": "LI,UL,UP",
+          "desc": "Protection Code"
+        },
+        {
+          "children": [
+            {
+              "name": "EntityIdentifier",
+              "type": "ST",
+              "desc": "Entity Identifier"
+            },
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AddressIdentifier",
+          "type": "DS:2.6:EI",
+          "desc": "Address Identifier"
+        }
+      ],
+      "name": ":PatientAddress()",
+      "type": "DS:2.6:XAD()",
+      "opt": "O",
+      "desc": "Patient Address"
+    },
+    {
+      "name": ":CountyCode",
+      "type": "IS",
+      "opt": "B",
+      "desc": "County Code"
+    },
+    {
+      "children": [
+        {
+          "name": "TelephoneNumber",
+          "desc": "Telephone Number"
+        },
+        {
+          "name": "TelecommunicationUseCode",
+          "type": "ID",
+          "vals": "ASN,BPN,EMR,NET,ORN,PRN,PRS,VHN,WPN",
+          "desc": "Telecommunication Use Code"
+        },
+        {
+          "name": "TelecommunicationEquipmentTy",
+          "type": "ID",
+          "vals": "BP,CP,FX,Internet,MD,PH,SAT,TDD,TTY,X.400",
+          "desc": "Telecommunication Equipment Type"
+        },
+        {
+          "name": "CommunicationAddress",
+          "type": "ST",
+          "desc": "Communication Address"
+        },
+        {
+          "name": "CountryCode",
+          "type": "NM",
+          "desc": "Country Code"
+        },
+        {
+          "name": "AreaCityCode",
+          "type": "NM",
+          "desc": "Area/City Code"
+        },
+        {
+          "name": "LocalNumber",
+          "type": "NM",
+          "desc": "Local Number"
+        },
+        {
+          "name": "Extension",
+          "type": "NM",
+          "desc": "Extension"
+        },
+        {
+          "name": "AnyText",
+          "type": "ST",
+          "desc": "Any Text"
+        },
+        {
+          "name": "ExtensionPrefix",
+          "type": "ST",
+          "desc": "Extension Prefix"
+        },
+        {
+          "name": "SpeedDialCode",
+          "type": "ST",
+          "desc": "Speed Dial Code"
+        },
+        {
+          "name": "UnformattedTelephonenumber",
+          "type": "ST",
+          "desc": "Unformatted Telephone number"
+        },
+        {
+          "name": "EffectiveStartDate",
+          "type": "DTM",
+          "desc": "Effective Start Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ExpirationReason",
+          "type": "DS:2.6:CWE",
+          "vals": "C,E,M,N,R",
+          "desc": "Expiration Reason"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ProtectionCode",
+          "type": "DS:2.6:CWE",
+          "vals": "LI,UL,UP",
+          "desc": "Protection Code"
+        },
+        {
+          "children": [
+            {
+              "name": "EntityIdentifier",
+              "type": "ST",
+              "desc": "Entity Identifier"
+            },
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "SharedTelecommunicationIdent",
+          "type": "DS:2.6:EI",
+          "desc": "Shared Telecommunication Identifier"
+        },
+        {
+          "name": "PreferenceOrder",
+          "type": "NM",
+          "desc": "Preference Order"
+        }
+      ],
+      "name": ":PhoneNumberHome()",
+      "type": "DS:2.6:XTN()",
+      "opt": "O",
+      "desc": "Phone Number - Home"
+    },
+    {
+      "children": [
+        {
+          "name": "TelephoneNumber",
+          "desc": "Telephone Number"
+        },
+        {
+          "name": "TelecommunicationUseCode",
+          "type": "ID",
+          "vals": "ASN,BPN,EMR,NET,ORN,PRN,PRS,VHN,WPN",
+          "desc": "Telecommunication Use Code"
+        },
+        {
+          "name": "TelecommunicationEquipmentTy",
+          "type": "ID",
+          "vals": "BP,CP,FX,Internet,MD,PH,SAT,TDD,TTY,X.400",
+          "desc": "Telecommunication Equipment Type"
+        },
+        {
+          "name": "CommunicationAddress",
+          "type": "ST",
+          "desc": "Communication Address"
+        },
+        {
+          "name": "CountryCode",
+          "type": "NM",
+          "desc": "Country Code"
+        },
+        {
+          "name": "AreaCityCode",
+          "type": "NM",
+          "desc": "Area/City Code"
+        },
+        {
+          "name": "LocalNumber",
+          "type": "NM",
+          "desc": "Local Number"
+        },
+        {
+          "name": "Extension",
+          "type": "NM",
+          "desc": "Extension"
+        },
+        {
+          "name": "AnyText",
+          "type": "ST",
+          "desc": "Any Text"
+        },
+        {
+          "name": "ExtensionPrefix",
+          "type": "ST",
+          "desc": "Extension Prefix"
+        },
+        {
+          "name": "SpeedDialCode",
+          "type": "ST",
+          "desc": "Speed Dial Code"
+        },
+        {
+          "name": "UnformattedTelephonenumber",
+          "type": "ST",
+          "desc": "Unformatted Telephone number"
+        },
+        {
+          "name": "EffectiveStartDate",
+          "type": "DTM",
+          "desc": "Effective Start Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DTM",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ExpirationReason",
+          "type": "DS:2.6:CWE",
+          "vals": "C,E,M,N,R",
+          "desc": "Expiration Reason"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "ProtectionCode",
+          "type": "DS:2.6:CWE",
+          "vals": "LI,UL,UP",
+          "desc": "Protection Code"
+        },
+        {
+          "children": [
+            {
+              "name": "EntityIdentifier",
+              "type": "ST",
+              "desc": "Entity Identifier"
+            },
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "SharedTelecommunicationIdent",
+          "type": "DS:2.6:EI",
+          "desc": "Shared Telecommunication Identifier"
+        },
+        {
+          "name": "PreferenceOrder",
+          "type": "NM",
+          "desc": "Preference Order"
+        }
+      ],
+      "name": ":PhoneNumberBusiness()",
+      "type": "DS:2.6:XTN()",
+      "opt": "O",
+      "desc": "Phone Number - Business"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":PrimaryLanguage",
+      "type": "DS:2.6:CWE",
+      "opt": "O",
+      "desc": "Primary Language"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":MaritalStatus",
+      "type": "DS:2.6:CWE",
+      "opt": "O",
+      "desc": "Marital Status"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":Religion",
+      "type": "DS:2.6:CWE",
+      "opt": "O",
+      "desc": "Religion"
+    },
+    {
+      "children": [
+        {
+          "name": "IDNumber",
+          "type": "ST",
+          "desc": "ID Number"
+        },
+        {
+          "name": "IdentifierCheckDigit",
+          "type": "ST",
+          "desc": "Identifier Check Digit"
+        },
+        {
+          "name": "CheckDigitScheme",
+          "type": "ID",
+          "vals": "BCV,ISO,M10,M11,NPI",
+          "desc": "Check Digit Scheme"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningAuthority",
+          "type": "DS:2.6:HD",
+          "vals": "...",
+          "desc": "Assigning Authority"
+        },
+        {
+          "name": "IdentifierTypeCode",
+          "type": "ID",
+          "vals": "...,AM,AMA,AN,ANC,AND,ANON,ANT,APRN,BA,BC,BCT,BR,BRN,CC,CONM,CY,CZ,DDS,DEA,DFN,DI,DL,DN,DO,DP,DPM,DR,DS,EI,EN,ESN,FI,GI,GL,GN,HC,IND,JHN,LI,LN,LR,MA,MB,MC,MCD,MCN,MCR,MCT,MD,MI,MR,MRT,MS,NCT,NE,NH,NI,NII,NIIP,NNxxx,NP,NPI,OD,PA,PC,PCN,PE,PEN,PI,PN,PNT,PPIN,PPN,PRC,PRN,PT,QA,RI,RN,RPH,RR,RRI,RRP,SL,SN,SP,SR,SS,TAX,TN,TPR,U,UPIN,VN,VP,VS,WC,WCN,WP,XX",
+          "desc": "Identifier Type Code"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningFacility",
+          "type": "DS:2.6:HD",
+          "desc": "Assigning Facility"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DT",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningJurisdiction",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Jurisdiction"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningAgencyorDepartment",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Agency or Department"
+        }
+      ],
+      "name": ":PatientAccountNumber()",
+      "type": "DS:2.6:CX()",
+      "opt": "O",
+      "desc": "Patient Account Number"
+    },
+    {
+      "name": ":SSNNumberPatient",
+      "type": "ST",
+      "opt": "B",
+      "desc": "SSN Number - Patient"
+    },
+    {
+      "children": [
+        {
+          "name": "LicenseNumber",
+          "type": "ST",
+          "desc": "License Number"
+        },
+        {
+          "name": "IssuingStateProvinceCountry",
+          "type": "IS",
+          "vals": "...",
+          "desc": "Issuing State, Province, Country"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        }
+      ],
+      "name": ":DriversLicenseNumberPatient",
+      "type": "DS:2.6:DLN",
+      "opt": "B",
+      "desc": "Driver's License Number - Patient"
+    },
+    {
+      "children": [
+        {
+          "name": "IDNumber",
+          "type": "ST",
+          "desc": "ID Number"
+        },
+        {
+          "name": "IdentifierCheckDigit",
+          "type": "ST",
+          "desc": "Identifier Check Digit"
+        },
+        {
+          "name": "CheckDigitScheme",
+          "type": "ID",
+          "vals": "BCV,ISO,M10,M11,NPI",
+          "desc": "Check Digit Scheme"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningAuthority",
+          "type": "DS:2.6:HD",
+          "vals": "...",
+          "desc": "Assigning Authority"
+        },
+        {
+          "name": "IdentifierTypeCode",
+          "type": "ID",
+          "vals": "...,AM,AMA,AN,ANC,AND,ANON,ANT,APRN,BA,BC,BCT,BR,BRN,CC,CONM,CY,CZ,DDS,DEA,DFN,DI,DL,DN,DO,DP,DPM,DR,DS,EI,EN,ESN,FI,GI,GL,GN,HC,IND,JHN,LI,LN,LR,MA,MB,MC,MCD,MCN,MCR,MCT,MD,MI,MR,MRT,MS,NCT,NE,NH,NI,NII,NIIP,NNxxx,NP,NPI,OD,PA,PC,PCN,PE,PEN,PI,PN,PNT,PPIN,PPN,PRC,PRN,PT,QA,RI,RN,RPH,RR,RRI,RRP,SL,SN,SP,SR,SS,TAX,TN,TPR,U,UPIN,VN,VP,VS,WC,WCN,WP,XX",
+          "desc": "Identifier Type Code"
+        },
+        {
+          "children": [
+            {
+              "name": "NamespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "Namespace ID"
+            },
+            {
+              "name": "UniversalID",
+              "type": "ST",
+              "desc": "Universal ID"
+            },
+            {
+              "name": "UniversalIDType",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+              "desc": "Universal ID Type"
+            }
+          ],
+          "name": "AssigningFacility",
+          "type": "DS:2.6:HD",
+          "desc": "Assigning Facility"
+        },
+        {
+          "name": "EffectiveDate",
+          "type": "DT",
+          "desc": "Effective Date"
+        },
+        {
+          "name": "ExpirationDate",
+          "type": "DT",
+          "desc": "Expiration Date"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningJurisdiction",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Jurisdiction"
+        },
+        {
+          "children": [
+            {
+              "name": "Identifier",
+              "type": "ST",
+              "desc": "Identifier"
+            },
+            {
+              "name": "Text",
+              "type": "ST",
+              "desc": "Text"
+            },
+            {
+              "name": "NameofCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Coding System"
+            },
+            {
+              "name": "AlternateIdentifier",
+              "type": "ST",
+              "desc": "Alternate Identifier"
+            },
+            {
+              "name": "AlternateText",
+              "type": "ST",
+              "desc": "Alternate Text"
+            },
+            {
+              "name": "NameofAlternateCodingSystem",
+              "type": "ID",
+              "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+              "desc": "Name of Alternate Coding System"
+            },
+            {
+              "name": "CodingSystemVersionID",
+              "type": "ST",
+              "desc": "Coding System Version ID"
+            },
+            {
+              "name": "AlternateCodingSystemVersion",
+              "type": "ST",
+              "desc": "Alternate Coding System Version ID"
+            },
+            {
+              "name": "OriginalText",
+              "type": "ST",
+              "desc": "Original Text"
+            }
+          ],
+          "name": "AssigningAgencyorDepartment",
+          "type": "DS:2.6:CWE",
+          "desc": "Assigning Agency or Department"
+        }
+      ],
+      "name": ":MothersIdentifier()",
+      "type": "DS:2.6:CX()",
+      "opt": "O",
+      "desc": "Mother's Identifier"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":EthnicGroup()",
+      "type": "DS:2.6:CWE()",
+      "opt": "O",
+      "desc": "Ethnic Group"
+    },
+    {
+      "name": ":BirthPlace",
+      "type": "ST",
+      "opt": "O",
+      "desc": "Birth Place"
+    },
+    {
+      "name": ":MultipleBirthIndicator",
+      "type": "ID",
+      "opt": "O",
+      "desc": "Multiple Birth Indicator"
+    },
+    {
+      "name": ":BirthOrder",
+      "type": "NM",
+      "opt": "O",
+      "desc": "Birth Order"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":Citizenship()",
+      "type": "DS:2.6:CWE()",
+      "opt": "O",
+      "desc": "Citizenship"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":VeteransMilitaryStatus",
+      "type": "DS:2.6:CWE",
+      "opt": "O",
+      "desc": "Veterans Military Status"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":Nationality",
+      "type": "DS:2.6:CWE",
+      "opt": "B",
+      "desc": "Nationality"
+    },
+    {
+      "name": ":PatientDeathDateandTime",
+      "type": "DTM",
+      "opt": "O",
+      "desc": "Patient Death Date and Time"
+    },
+    {
+      "name": ":PatientDeathIndicator",
+      "type": "ID",
+      "opt": "O",
+      "desc": "Patient Death Indicator"
+    },
+    {
+      "name": ":IdentityUnknownIndicator",
+      "type": "ID",
+      "opt": "O",
+      "desc": "Identity Unknown Indicator"
+    },
+    {
+      "name": ":IdentityReliabilityCode()",
+      "type": "()",
+      "opt": "O",
+      "desc": "Identity Reliability Code"
+    },
+    {
+      "name": ":LastUpdateDateTime",
+      "type": "DTM",
+      "opt": "O",
+      "desc": "Last Update Date/Time"
+    },
+    {
+      "children": [
+        {
+          "name": "NamespaceID",
+          "type": "IS",
+          "vals": "...",
+          "desc": "Namespace ID"
+        },
+        {
+          "name": "UniversalID",
+          "type": "ST",
+          "desc": "Universal ID"
+        },
+        {
+          "name": "UniversalIDType",
+          "type": "ID",
+          "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,URI,UUID,x400,x500",
+          "desc": "Universal ID Type"
+        }
+      ],
+      "name": ":LastUpdateFacility",
+      "type": "DS:2.6:HD",
+      "opt": "O",
+      "desc": "Last Update Facility"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":SpeciesCode",
+      "type": "DS:2.6:CWE",
+      "opt": "C",
+      "desc": "Species Code"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":BreedCode",
+      "type": "DS:2.6:CWE",
+      "opt": "C",
+      "desc": "Breed Code"
+    },
+    {
+      "name": ":Strain",
+      "type": "ST",
+      "opt": "O",
+      "desc": "Strain"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":ProductionClassCode",
+      "type": "DS:2.6:CWE",
+      "opt": "O",
+      "desc": "Production Class Code"
+    },
+    {
+      "children": [
+        {
+          "name": "Identifier",
+          "type": "ST",
+          "desc": "Identifier"
+        },
+        {
+          "name": "Text",
+          "type": "ST",
+          "desc": "Text"
+        },
+        {
+          "name": "NameofCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Coding System"
+        },
+        {
+          "name": "AlternateIdentifier",
+          "type": "ST",
+          "desc": "Alternate Identifier"
+        },
+        {
+          "name": "AlternateText",
+          "type": "ST",
+          "desc": "Alternate Text"
+        },
+        {
+          "name": "NameofAlternateCodingSystem",
+          "type": "ID",
+          "vals": "99zzz or L,ACR,ALPHAID2006,ALPHAID2007,ALPHAID2008,ANS+,ART,AS4,AS4E,ATC,C4,C5,CAS,CCC,CD2,CDCA,CDCM,CDS,CE (obsolete),CLP,CPTM,CST,CVX,DCM,E,E5,E6,E7,ENZC,FDDC,FDDX,FDK,GDRG2004,GDRG2005,GDRG2006,GDRG2007,GDRG2008,GMDC2004,GMDC2005,GMDC2006,GMDC2007,GMDC2008,HB,HCPCS,HCPT,HHC,HI,HL7nnnn,HOT,HPC,I10,I10G2004,I10G2005,I10G2006,I10P,I9,I9C,I9CDX,I9CP,IBT,IBTnnnn,ICD10AM,ICD10CA,ICD10GM2007,ICD10GM2008,ICDO,ICS,ICSD,ISO+,ISOnnnn,ITIS,IUPC,IUPP,JC10,JC8,JJ1017,LB,LN,MCD,MCR,MDC,MDDX,MEDC,MEDR,MEDX,MGPI,MVX,NCPDPnnnnsss,NDA,NDC,NIC,NPI,NUBC,O301,O3012004,O3012005,O3012006,OHA,OPS2007,OPS2008,POS,RC,SCT,SCT2,SDM,SNM,SNM3,SNT,UB04FL14,UB04FL15,UB04FL17,UC,UCUM,UMD,UML,UPC,UPIN,USPS,W1,W2,W4,WC,X12DEnnnn",
+          "desc": "Name of Alternate Coding System"
+        },
+        {
+          "name": "CodingSystemVersionID",
+          "type": "ST",
+          "desc": "Coding System Version ID"
+        },
+        {
+          "name": "AlternateCodingSystemVersion",
+          "type": "ST",
+          "desc": "Alternate Coding System Version ID"
+        },
+        {
+          "name": "OriginalText",
+          "type": "ST",
+          "desc": "Original Text"
+        }
+      ],
+      "name": ":TribalCitizenship()",
+      "type": "DS:2.6:CWE()",
+      "opt": "O",
+      "desc": "Tribal Citizenship"
+    }
+  ],
+  "target": [
+    {
+      "name": ":SetIDPatientID",
+      "opt": "O",
+      "desc": "Set ID - Patient ID"
+    },
+    {
+      "children": [
+        {
+          "name": "ID",
+          "type": "ST",
+          "desc": "ID"
+        },
+        {
+          "name": "checkdigit",
+          "type": "ST",
+          "desc": "check digit"
+        },
+        {
+          "name": "codeidentifyingthecheckdigit",
+          "type": "ID",
+          "vals": "M10,M11",
+          "desc": "code identifying the check digit scheme employed"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningauthority",
+          "type": "DS:2.3:HD",
+          "desc": "assigning authority"
+        },
+        {
+          "name": "identifiertypecode",
+          "type": "IS",
+          "vals": "AM,AN,BR,DI,DL,DN,DS,EI,EN,GI,GN,MA,MC,MR,MS,PI,PT,RR,SS,VN,VS,XX",
+          "desc": "identifier type code"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningfacility",
+          "type": "DS:2.3:HD",
+          "desc": "assigning facility"
+        }
+      ],
+      "name": ":PatientIDExternalID",
+      "type": "DS:2.3:CX",
+      "opt": "O",
+      "desc": "Patient ID (External ID)"
+    },
+    {
+      "children": [
+        {
+          "name": "ID",
+          "type": "ST",
+          "desc": "ID"
+        },
+        {
+          "name": "checkdigit",
+          "type": "ST",
+          "desc": "check digit"
+        },
+        {
+          "name": "codeidentifyingthecheckdigit",
+          "type": "ID",
+          "vals": "M10,M11",
+          "desc": "code identifying the check digit scheme employed"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningauthority",
+          "type": "DS:2.3:HD",
+          "desc": "assigning authority"
+        },
+        {
+          "name": "identifiertypecode",
+          "type": "IS",
+          "vals": "AM,AN,BR,DI,DL,DN,DS,EI,EN,GI,GN,MA,MC,MR,MS,PI,PT,RR,SS,VN,VS,XX",
+          "desc": "identifier type code"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningfacility",
+          "type": "DS:2.3:HD",
+          "desc": "assigning facility"
+        }
+      ],
+      "name": ":PatientIDInternalID()",
+      "type": "DS:2.3:CX()",
+      "opt": "R",
+      "desc": "Patient ID (Internal ID)"
+    },
+    {
+      "children": [
+        {
+          "name": "ID",
+          "type": "ST",
+          "desc": "ID"
+        },
+        {
+          "name": "checkdigit",
+          "type": "ST",
+          "desc": "check digit"
+        },
+        {
+          "name": "codeidentifyingthecheckdigit",
+          "type": "ID",
+          "vals": "M10,M11",
+          "desc": "code identifying the check digit scheme employed"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningauthority",
+          "type": "DS:2.3:HD",
+          "desc": "assigning authority"
+        },
+        {
+          "name": "identifiertypecode",
+          "type": "IS",
+          "vals": "AM,AN,BR,DI,DL,DN,DS,EI,EN,GI,GN,MA,MC,MR,MS,PI,PT,RR,SS,VN,VS,XX",
+          "desc": "identifier type code"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningfacility",
+          "type": "DS:2.3:HD",
+          "desc": "assigning facility"
+        }
+      ],
+      "name": ":AlternatePatientID",
+      "type": "DS:2.3:CX",
+      "opt": "O",
+      "desc": "Alternate Patient ID"
+    },
+    {
+      "children": [
+        {
+          "name": "familyname",
+          "type": "ST",
+          "desc": "family name"
+        },
+        {
+          "name": "givenname",
+          "type": "ST",
+          "desc": "given name"
+        },
+        {
+          "name": "middleinitialorname",
+          "type": "ST",
+          "desc": "middle initial or name"
+        },
+        {
+          "name": "suffix",
+          "type": "ST",
+          "desc": "suffix (e.g., JR or III)"
+        },
+        {
+          "name": "prefix",
+          "type": "ST",
+          "desc": "prefix (e.g., DR)"
+        },
+        {
+          "name": "degree",
+          "type": "ST",
+          "desc": "degree (e.g., MD)"
+        },
+        {
+          "name": "nametypecode",
+          "type": "ID",
+          "desc": "name type code"
+        },
+        {
+          "name": "NameRepresentationcode",
+          "type": "ID",
+          "desc": "Name Representation code"
+        }
+      ],
+      "name": ":PatientName",
+      "type": "DS:2.3:XPN",
+      "opt": "R",
+      "desc": "Patient Name"
+    },
+    {
+      "children": [
+        {
+          "name": "familyname",
+          "type": "ST",
+          "desc": "family name"
+        },
+        {
+          "name": "givenname",
+          "type": "ST",
+          "desc": "given name"
+        },
+        {
+          "name": "middleinitialorname",
+          "type": "ST",
+          "desc": "middle initial or name"
+        },
+        {
+          "name": "suffix",
+          "type": "ST",
+          "desc": "suffix (e.g., JR or III)"
+        },
+        {
+          "name": "prefix",
+          "type": "ST",
+          "desc": "prefix (e.g., DR)"
+        },
+        {
+          "name": "degree",
+          "type": "ST",
+          "desc": "degree (e.g., MD)"
+        },
+        {
+          "name": "nametypecode",
+          "type": "ID",
+          "desc": "name type code"
+        },
+        {
+          "name": "NameRepresentationcode",
+          "type": "ID",
+          "desc": "Name Representation code"
+        }
+      ],
+      "name": ":MothersMaidenName",
+      "type": "DS:2.3:XPN",
+      "opt": "O",
+      "desc": "Mother's Maiden Name"
+    },
+    {
+      "children": [
+        {
+          "name": "timeofanevent",
+          "type": "ST",
+          "desc": "time of an event"
+        },
+        {
+          "name": "degreeofprecision",
+          "type": "ST",
+          "desc": "degree of precision"
+        }
+      ],
+      "name": ":DateofBirth",
+      "type": "DS:2.3:TS",
+      "opt": "O",
+      "desc": "Date of Birth"
+    },
+    {
+      "name": ":Sex",
+      "opt": "O",
+      "desc": "Sex"
+    },
+    {
+      "children": [
+        {
+          "name": "familyname",
+          "type": "ST",
+          "desc": "family name"
+        },
+        {
+          "name": "givenname",
+          "type": "ST",
+          "desc": "given name"
+        },
+        {
+          "name": "middleinitialorname",
+          "type": "ST",
+          "desc": "middle initial or name"
+        },
+        {
+          "name": "suffix",
+          "type": "ST",
+          "desc": "suffix (e.g., JR or III)"
+        },
+        {
+          "name": "prefix",
+          "type": "ST",
+          "desc": "prefix (e.g., DR)"
+        },
+        {
+          "name": "degree",
+          "type": "ST",
+          "desc": "degree (e.g., MD)"
+        },
+        {
+          "name": "nametypecode",
+          "type": "ID",
+          "desc": "name type code"
+        },
+        {
+          "name": "NameRepresentationcode",
+          "type": "ID",
+          "desc": "Name Representation code"
+        }
+      ],
+      "name": ":PatientAlias()",
+      "type": "DS:2.3:XPN()",
+      "opt": "O",
+      "desc": "Patient Alias"
+    },
+    {
+      "name": ":Race",
+      "opt": "O",
+      "desc": "Race"
+    },
+    {
+      "children": [
+        {
+          "name": "streetaddress",
+          "type": "ST",
+          "desc": "street address"
+        },
+        {
+          "name": "otherdesignation",
+          "type": "ST",
+          "desc": "other designation"
+        },
+        {
+          "name": "city",
+          "type": "ST",
+          "desc": "city"
+        },
+        {
+          "name": "stateorprovince",
+          "type": "ST",
+          "desc": "state or province"
+        },
+        {
+          "name": "ziporpostalcode",
+          "type": "ST",
+          "desc": "zip or postal code"
+        },
+        {
+          "name": "country",
+          "type": "ID",
+          "desc": "country"
+        },
+        {
+          "name": "addresstype",
+          "type": "ID",
+          "desc": "address type"
+        },
+        {
+          "name": "othergeographicdesignation",
+          "type": "ST",
+          "desc": "other geographic designation"
+        },
+        {
+          "name": "countyparishcode",
+          "type": "IS",
+          "desc": "county/parish code"
+        },
+        {
+          "name": "censustract",
+          "type": "IS",
+          "desc": "census tract"
+        }
+      ],
+      "name": ":PatientAddress()",
+      "type": "DS:2.3:XAD()",
+      "opt": "O",
+      "desc": "Patient Address"
+    },
+    {
+      "name": ":CountyCode",
+      "opt": "O",
+      "desc": "County Code"
+    },
+    {
+      "name": ":PhoneNumberHome()",
+      "type": "()",
+      "opt": "O",
+      "desc": "Phone Number - Home"
+    },
+    {
+      "name": ":PhoneNumberBusiness()",
+      "type": "()",
+      "opt": "O",
+      "desc": "Phone Number - Business"
+    },
+    {
+      "name": ":PrimaryLanguage",
+      "opt": "O",
+      "desc": "Primary Language"
+    },
+    {
+      "name": ":MaritalStatus()",
+      "type": "()",
+      "opt": "O",
+      "desc": "Marital Status"
+    },
+    {
+      "name": ":Religion",
+      "opt": "O",
+      "desc": "Religion"
+    },
+    {
+      "children": [
+        {
+          "name": "ID",
+          "type": "ST",
+          "desc": "ID"
+        },
+        {
+          "name": "checkdigit",
+          "type": "ST",
+          "desc": "check digit"
+        },
+        {
+          "name": "codeidentifyingthecheckdigit",
+          "type": "ID",
+          "vals": "M10,M11",
+          "desc": "code identifying the check digit scheme employed"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningauthority",
+          "type": "DS:2.3:HD",
+          "desc": "assigning authority"
+        },
+        {
+          "name": "identifiertypecode",
+          "type": "IS",
+          "vals": "AM,AN,BR,DI,DL,DN,DS,EI,EN,GI,GN,MA,MC,MR,MS,PI,PT,RR,SS,VN,VS,XX",
+          "desc": "identifier type code"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningfacility",
+          "type": "DS:2.3:HD",
+          "desc": "assigning facility"
+        }
+      ],
+      "name": ":PatientAccountNumber",
+      "type": "DS:2.3:CX",
+      "opt": "O",
+      "desc": "Patient Account Number"
+    },
+    {
+      "name": ":SSNNumberPatient",
+      "opt": "O",
+      "desc": "SSN Number - Patient"
+    },
+    {
+      "children": [
+        {
+          "name": "DriversLicenseNumber",
+          "type": "ST",
+          "desc": "Driver's License Number"
+        },
+        {
+          "name": "IssuingStateprovincecountry",
+          "type": "IS",
+          "desc": "Issuing State, province, country"
+        },
+        {
+          "name": "expirationdate",
+          "type": "DT",
+          "desc": "expiration date"
+        }
+      ],
+      "name": ":DriversLicenseNumber",
+      "type": "DS:2.3:DLN",
+      "opt": "O",
+      "desc": "Driver's License Number"
+    },
+    {
+      "children": [
+        {
+          "name": "ID",
+          "type": "ST",
+          "desc": "ID"
+        },
+        {
+          "name": "checkdigit",
+          "type": "ST",
+          "desc": "check digit"
+        },
+        {
+          "name": "codeidentifyingthecheckdigit",
+          "type": "ID",
+          "vals": "M10,M11",
+          "desc": "code identifying the check digit scheme employed"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningauthority",
+          "type": "DS:2.3:HD",
+          "desc": "assigning authority"
+        },
+        {
+          "name": "identifiertypecode",
+          "type": "IS",
+          "vals": "AM,AN,BR,DI,DL,DN,DS,EI,EN,GI,GN,MA,MC,MR,MS,PI,PT,RR,SS,VN,VS,XX",
+          "desc": "identifier type code"
+        },
+        {
+          "children": [
+            {
+              "name": "namespaceID",
+              "type": "IS",
+              "vals": "...",
+              "desc": "namespace ID"
+            },
+            {
+              "name": "universalID",
+              "type": "ST",
+              "desc": "universal ID"
+            },
+            {
+              "name": "universalIDtype",
+              "type": "ID",
+              "vals": "DNS,GUID,HCD,HL7,ISO,L,L,M,N,M,N,Random,UUID,x400,x500",
+              "desc": "universal ID type"
+            }
+          ],
+          "name": "assigningfacility",
+          "type": "DS:2.3:HD",
+          "desc": "assigning facility"
+        }
+      ],
+      "name": ":MothersIdentifier",
+      "type": "DS:2.3:CX",
+      "opt": "O",
+      "desc": "Mother's Identifier"
+    },
+    {
+      "name": ":EthnicGroup",
+      "opt": "O",
+      "desc": "Ethnic Group"
+    },
+    {
+      "name": ":BirthPlace",
+      "opt": "O",
+      "desc": "Birth Place"
+    },
+    {
+      "name": ":MultipleBirthIndicator",
+      "opt": "O",
+      "desc": "Multiple Birth Indicator"
+    },
+    {
+      "name": ":BirthOrder",
+      "opt": "O",
+      "desc": "Birth Order"
+    },
+    {
+      "name": ":Citizenship",
+      "opt": "O",
+      "desc": "Citizenship"
+    },
+    {
+      "children": [
+        {
+          "name": "identifier",
+          "type": "ID",
+          "desc": "identifier"
+        },
+        {
+          "name": "text",
+          "type": "ST",
+          "desc": "text"
+        },
+        {
+          "name": "nameofcodingsystem",
+          "type": "ST",
+          "desc": "name of coding system"
+        },
+        {
+          "name": "alternateidentifier",
+          "type": "ID",
+          "desc": "alternate identifier"
+        },
+        {
+          "name": "alternatetext",
+          "type": "ST",
+          "desc": "alternate text"
+        },
+        {
+          "name": "nameofalternatecodingsystem",
+          "type": "ST",
+          "desc": "name of alternate coding system"
+        }
+      ],
+      "name": ":VeteransMilitaryStatus",
+      "type": "DS:2.3:CE",
+      "opt": "O",
+      "desc": "Veterans Military Status"
+    },
+    {
+      "children": [
+        {
+          "name": "identifier",
+          "type": "ID",
+          "desc": "identifier"
+        },
+        {
+          "name": "text",
+          "type": "ST",
+          "desc": "text"
+        },
+        {
+          "name": "nameofcodingsystem",
+          "type": "ST",
+          "desc": "name of coding system"
+        },
+        {
+          "name": "alternateidentifier",
+          "type": "ID",
+          "desc": "alternate identifier"
+        },
+        {
+          "name": "alternatetext",
+          "type": "ST",
+          "desc": "alternate text"
+        },
+        {
+          "name": "nameofalternatecodingsystem",
+          "type": "ST",
+          "desc": "name of alternate coding system"
+        }
+      ],
+      "name": ":NationalityCode",
+      "type": "DS:2.3:CE",
+      "opt": "O",
+      "desc": "Nationality Code"
+    },
+    {
+      "children": [
+        {
+          "name": "timeofanevent",
+          "type": "ST",
+          "desc": "time of an event"
+        },
+        {
+          "name": "degreeofprecision",
+          "type": "ST",
+          "desc": "degree of precision"
+        }
+      ],
+      "name": ":PatientDeathDateandTime",
+      "type": "DS:2.3:TS",
+      "opt": "O",
+      "desc": "Patient Death Date and Time"
+    },
+    {
+      "name": ":PatientDeathIndicator",
+      "opt": "O",
+      "desc": "Patient Death Indicator"
+    }
+  ]
+}

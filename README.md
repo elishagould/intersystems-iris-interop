@@ -1,8 +1,11 @@
 # IRIS Interoperability Tools
 
-Alternative browser UI tools for InterSystems IRIS. The current tool is the
-Rule Editor in [rule-editor](rule-editor/README.md), with reusable browser
-authentication in [iris-auth](iris-auth/README.md).
+Alternative browser UI tools for InterSystems IRIS. The tools include the
+Rule Editor in [rule-editor](rule-editor/README.md) and an initial
+[DTL Editor](dtl-editor/README.md), with reusable browser
+authentication in [iris-auth](iris-auth/README.md) and a reusable package-path
+finder in [finder](finder/README.md). Rule and DTL conditions share the
+[condition editor](condition-editor/README.md).
 
 ## Screenshots
 
@@ -36,6 +39,9 @@ Run **Terminal > Run Task > Install Dependencies** once. Available tasks are:
 | Build Static UI | Production browser assets in `rule-editor/dist/` (default build task) |
 | Test | Node test suite (default test task) |
 | Package for IRIS | IPM module directory and deployment ZIP in `rule-editor/artifacts/` |
+| DTL: Install Dependencies | Reproducible `npm ci` in the DTL editor folder |
+| DTL: Build Static UI | Production browser assets in `dtl-editor/dist/` |
+| DTL: Test | DTL API, draft model, preview and build tests |
 
 Use **Run and Debug** to select a configuration, then press F5:
 
@@ -43,6 +49,8 @@ Use **Run and Debug** to select a configuration, then press F5:
 | --- | --- |
 | Preview: Mock API + Browser | Debug the local server and browser against sample data |
 | Preview: Live API + Browser | Debug without mock routes; configure an accessible real API first |
+| DTL Preview: Mock API + Browser | Preview the DTL editor against sample HL7 data |
+| DTL Preview: Live API + Browser | Serve the DTL editor without mock routes |
 | Browser: Existing IRIS Deployment | Enter a deployed UI URL and debug its browser code |
 | Build Static UI | Step through the static builder |
 | Package for IRIS | Step through package creation |
@@ -94,6 +102,8 @@ the application directly.
 
 | Package | Dependency type | Why it is installed |
 | --- | --- | --- |
+| `@intersystems/condition-editor` | Runtime, local `../condition-editor` package | Provides the shared expression parser and tree editor used for rule and DTL conditions. |
+| `@intersystems/interop-finder` | Runtime, local `../finder` package | Provides the searchable package-path picker used to open rules and reusable by other editors. |
 | `@intersystems/iris-auth` | Runtime, local `../iris-auth` package | Provides IRIS session/token authentication, sign-in/out behavior, and its browser UI. The static build includes its browser modules and stylesheet. |
 | `chevrotain` | Runtime | Tokenizes and parses rule condition expressions for the condition editor. Its browser module is included in the static build. |
 | `lucide` | Runtime | Supplies the icons used by editor, save, and rule actions. Its browser icon bundle is included in the static build. |
@@ -109,7 +119,9 @@ is only needed on the development/CI machine that creates or tests the ZIP.
 [The packaging workflow](.github/workflows/package-iris.yml) runs a clean install,
 tests, static build and package build on Ubuntu for pushes and pull
 requests. It can also be started manually. Download `iris-interop-tools-zip`
-or `iris-interop-tools-ipm` from the workflow run's artifacts.
+or `iris-interop-tools-ipm` from the workflow run's artifacts. A separate job
+tests and builds the initial DTL editor and uploads `dtl-editor-static`; it is
+not part of the IRIS package or tagged release.
 
 Push a semantic-version tag such as `v1.2.3` to build version `1.2.3` and create
 a GitHub Release with the deployment ZIP attached, after both builds succeed.

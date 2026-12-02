@@ -1,0 +1,315 @@
+{
+  "ClassName": "Demo.HL7v26.HL7v23.PIDToPID",
+  "Disabled": false,
+  "Expanded": true,
+  "Language": "objectscript",
+  "SourceClass": "EnsLib.HL7.Segment",
+  "TargetClass": "EnsLib.HL7.Segment",
+  "Create": "new",
+  "SourceDocType": "2.6:PID",
+  "TargetDocType": "2.3:PID",
+  "ReportErrors": true,
+  "IgnoreMissingSource": true,
+  "TreatEmptyAsNull": false,
+  "GenerateEmptySegments": false,
+  "Actions": [
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientIDInternalID(1).assigningauthority.namespaceID}",
+      "Value": "\"MRN\"",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientIDInternalID(1).ID}",
+      "Value": "source.{PatientIdentifierList(1).IDNumber}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientName.familyname}",
+      "Value": "$$$SetHL7DeleteIfEmpty(source.{PatientName(1).FamilyName.Surname})",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientName.givenname}",
+      "Value": "$$$SetHL7DeleteIfEmpty(source.{PatientName(1).GivenName})",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientName.middleinitialorname}",
+      "Value": "$$$SetHL7DeleteIfEmpty(source.{PatientName(1).SecondandFurtherGivenNamesor})",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientName.suffix}",
+      "Value": "$$$SetHL7DeleteIfEmpty(source.{PatientName(1).Suffix})",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientName.prefix}",
+      "Value": "$$$SetHL7DeleteIfEmpty(source.{PatientName(1).Prefix})",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{DateofBirth}",
+      "Value": "source.{DateTimeofBirth}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{Sex}",
+      "Value": "source.{AdministrativeSex}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "i",
+      "Value": "1",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.ForEach",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "source.{PatientName()}",
+      "Key": "k1",
+      "Unload": false,
+      "Actions": [
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "source.{PatientName(k1).NameTypeCode} '= \"L\"",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PatientAlias(i).familyname}",
+              "Value": "source.{PatientName(k1).FamilyName.Surname}",
+              "Action": "set",
+              "Key": "\"\""
+            },
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PatientAlias(i).givenname}",
+              "Value": "source.{PatientName(k1).GivenName}",
+              "Action": "set",
+              "Key": "\"\""
+            },
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PatientAlias(i).middleinitialorname}",
+              "Value": "source.{PatientName(k1).SecondandFurtherGivenNamesor}",
+              "Action": "set",
+              "Key": "\"\""
+            },
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "i",
+              "Value": "i+1",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "$$$IsHL7ItemPresent(source.{Race(1).Identifier})",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.Assign",
+          "Disabled": false,
+          "Expanded": true,
+          "Property": "target.{Race}",
+          "Value": "##class(Example.Lib.Util.LookupFunctions).ReverseLookup(\"Race\",source.{Race(1).Identifier})",
+          "Action": "set",
+          "Key": "\"\""
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.ForEach",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "source.{PhoneNumberHome()}",
+      "Key": "k1",
+      "Unload": false,
+      "Actions": [
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "source.{PhoneNumberHome(k1).TelecommunicationEquipmentTy} = \"T\"",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PhoneNumberHome(1)}",
+              "Value": "source.{PhoneNumberHome(k1).CommunicationAddress}",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "source.{PhoneNumberHome(k1).TelecommunicationEquipmentTy} = \"M\"",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PhoneNumberBusiness(1)}",
+              "Value": "source.{PhoneNumberHome(k1).CommunicationAddress}",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{MaritalStatus(1)}",
+      "Value": "..ToUpper(..Lookup(\"MaritalStatus\",source.{MaritalStatus.Identifier}))",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{Religion}",
+      "Value": "($ZCONVERT(..Lookup(\"Religion\",source.{Religion.Identifier}),\"U\"))",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{MothersIdentifier.ID}",
+      "Value": "source.{MothersIdentifier(1).IDNumber}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "$$$IsHL7ItemPresent(source.{MothersIdentifier(1).IDNumber})",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.Assign",
+          "Disabled": false,
+          "Expanded": true,
+          "Property": "target.{MothersIdentifier.identifiertypecode}",
+          "Value": "source.{MothersIdentifier(1).IdentifierTypeCode}",
+          "Action": "set",
+          "Key": "\"\""
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{Citizenship}",
+      "Value": "source.{Citizenship(1).Identifier}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{VeteransMilitaryStatus}",
+      "Value": "source.{VeteransMilitaryStatus}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{NationalityCode.identifier}",
+      "Value": "source.{Nationality.Text}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientDeathDateandTime}",
+      "Value": "source.{PatientDeathDateandTime}",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.{PatientDeathIndicator}",
+      "Value": "source.{PatientDeathIndicator}",
+      "Action": "set",
+      "Key": "\"\""
+    }
+  ],
+  "ReadOnly": 0,
+  "Timestamp": "2023-06-29 11:49:01.000000",
+  "isSourceClassVDoc": true,
+  "isTargetClassVDoc": true
+}

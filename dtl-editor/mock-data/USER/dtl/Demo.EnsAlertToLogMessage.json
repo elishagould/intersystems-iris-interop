@@ -1,0 +1,73 @@
+{
+  "ClassName": "Demo.EnsAlertToLogMessage",
+  "Disabled": false,
+  "Expanded": true,
+  "Language": "objectscript",
+  "SourceClass": "Ens.AlertRequest",
+  "TargetClass": "Demo.LogRequest",
+  "Create": "new",
+  "ReportErrors": true,
+  "IgnoreMissingSource": true,
+  "TreatEmptyAsNull": true,
+  "GenerateEmptySegments": false,
+  "Actions": [
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.Level",
+      "Value": "\"Error\"",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.Message",
+      "Value": "source.SourceConfigName _\" - \"_source.AlertText",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.Notes",
+      "Value": "\"Source Config Name: \"_source.SourceConfigName",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.Exception",
+      "Value": "source.AlertText",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.ApplicationName",
+      "Value": "$NAMESPACE_\":\"_source.SourceConfigName",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target.ApplicationVersion",
+      "Value": "\"1.2\"",
+      "Action": "set",
+      "Key": "\"\""
+    }
+  ],
+  "ReadOnly": 0,
+  "Timestamp": "2025-06-23 14:47:58.000000",
+  "isSourceClassVDoc": false,
+  "isTargetClassVDoc": false
+}

@@ -1,0 +1,5 @@
+{
+  "apiBase": "/api/interop-editors/v6",
+  "defaultNamespace": "USER",
+  "auth": { "enabled": false }
+}

@@ -1,0 +1,124 @@
+{
+  "ClassName": "Demo.HL7v231.HL7v231.ADTToADT",
+  "Disabled": false,
+  "Expanded": true,
+  "Language": "objectscript",
+  "SourceClass": "EnsLib.HL7.Message",
+  "TargetClass": "EnsLib.HL7.Message",
+  "Create": "new",
+  "SourceDocType": "2.3.1:ADT_Base",
+  "TargetDocType": "2.3.1:ADT_Base",
+  "ReportErrors": true,
+  "IgnoreMissingSource": true,
+  "TreatEmptyAsNull": true,
+  "GenerateEmptySegments": false,
+  "Actions": [
+    {
+      "ClassName": "Ens.DTL.Assign",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "target",
+      "Value": "source",
+      "Action": "set",
+      "Key": "\"\""
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "$$$IsHL7ItemPresent(source.{PV1})",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.Assign",
+          "Disabled": false,
+          "Expanded": true,
+          "Property": "facilityCode",
+          "Value": "\"\"",
+          "Action": "set",
+          "Key": "\"\""
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$$$IsHL7ItemPresent(source.{PV1:PriorPatientLocation.facilityHD.namespaceID})",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "facilityCode",
+              "Value": "$$$GetHL7ItemValue(source.{PV1:PriorPatientLocation.facilityHD.namespaceID})",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$$$IsHL7ItemPresent(source.{PV1:PendingLocation.facilityHD.namespaceID})",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "facilityCode",
+              "Value": "$$$GetHL7ItemValue(source.{PV1:PendingLocation.facilityHD.namespaceID})",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$$$IsHL7ItemPresent(source.{PV1:AssignedPatientLocation.facilityHD.namespaceID})",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "facilityCode",
+              "Value": "source.{PV1:AssignedPatientLocation.facilityHD.namespaceID}",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        },
+        {
+          "ClassName": "Ens.DTL.Assign",
+          "Disabled": false,
+          "Expanded": true,
+          "Property": "facilityCode",
+          "Value": "..Lookup(\"FacilityCode3Alpha\", facilityCode,..Lookup(\"FacilityCode4Digit\",facilityCode,\"\"))",
+          "Action": "set",
+          "Key": "\"\""
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$$$IsHL7ItemPresent(facilityCode)",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{MSH:SendingFacility.namespaceID}",
+              "Value": "facilityCode",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ReadOnly": 0,
+  "Timestamp": "2026-05-28 11:06:02.602400",
+  "isSourceClassVDoc": true,
+  "isTargetClassVDoc": true
+}

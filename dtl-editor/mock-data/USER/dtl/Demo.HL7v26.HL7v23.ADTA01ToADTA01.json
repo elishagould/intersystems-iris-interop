@@ -1,0 +1,147 @@
+{
+  "ClassName": "Demo.HL7v26.HL7v23.ADTA01ToADTA01",
+  "Disabled": false,
+  "Expanded": true,
+  "Language": "objectscript",
+  "SourceClass": "EnsLib.HL7.Message",
+  "TargetClass": "EnsLib.HL7.Message",
+  "Create": "new",
+  "SourceDocType": "2.6:ADT_A01",
+  "TargetDocType": "2.3:ADT_A01",
+  "ReportErrors": true,
+  "IgnoreMissingSource": true,
+  "TreatEmptyAsNull": true,
+  "GenerateEmptySegments": false,
+  "Actions": [
+    {
+      "ClassName": "Ens.DTL.SubTransform",
+      "Disabled": false,
+      "Expanded": true,
+      "Class": "Demo.HL7v26.HL7v23.MSHToMSH",
+      "TargetObj": "target.{MSH}",
+      "SourceObj": "source.{MSH}"
+    },
+    {
+      "ClassName": "Ens.DTL.SubTransform",
+      "Disabled": false,
+      "Expanded": true,
+      "Class": "Demo.HL7v26.HL7v23.EVNToEVN",
+      "TargetObj": "target.{EVN}",
+      "SourceObj": "source.{EVN}"
+    },
+    {
+      "ClassName": "Ens.DTL.SubTransform",
+      "Disabled": false,
+      "Expanded": true,
+      "Class": "Demo.HL7v26.HL7v23.PIDToPID",
+      "TargetObj": "target.{PID}",
+      "SourceObj": "source.{PID}"
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Annotation": "Test for valid segment",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "(##class(Demo.Functions).IsValidSegment(source,\"PV1\"))",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.SubTransform",
+          "Disabled": false,
+          "Expanded": true,
+          "Class": "Demo.HL7v26.HL7v23.PV1ToPV1",
+          "TargetObj": "target.{PV1}",
+          "SourceObj": "source.{PV1}",
+          "Aux": "source.{MSH:MessageType.TriggerEvent}"
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "source.{PV1:PatientClass}=\"E\"",
+          "True": []
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Annotation": "test for dummy \n&& $LENGTH(source.{PV2}) <1",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "(##class(Demo.Functions).IsValidSegment(source,\"PV2\"))",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.SubTransform",
+          "Disabled": false,
+          "Expanded": true,
+          "Class": "Demo.HL7v26.HL7v23.PV2ToPV2",
+          "TargetObj": "target.{PV2}",
+          "SourceObj": "source.{PV2}"
+        },
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$$$IsHL7ItemPresent(source.{PV2:AdmissionLevelofCareCode(1).Identifier})",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.Assign",
+              "Disabled": false,
+              "Expanded": true,
+              "Property": "target.{PV1:PatientType}",
+              "Value": "..Lookup(\"AdmissionLevelOfCare\",source.{PV2:AdmissionLevelofCareCode(1).Identifier},\"NA\")",
+              "Action": "set",
+              "Key": "\"\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.If",
+      "Disabled": false,
+      "Expanded": true,
+      "Condition": "$$$IsHL7ItemPresent(source.{DG1(1)})",
+      "True": [
+        {
+          "ClassName": "Ens.DTL.Assign",
+          "Disabled": false,
+          "Expanded": true,
+          "Property": "target",
+          "Value": "##class(Demo.Functions).Populate(source,target,\"DG1\",\"DG1\")",
+          "Action": "set",
+          "Key": "\"\""
+        }
+      ]
+    },
+    {
+      "ClassName": "Ens.DTL.ForEach",
+      "Disabled": false,
+      "Expanded": true,
+      "Property": "source.{IN1grp()}",
+      "Key": "k1",
+      "Unload": false,
+      "Actions": [
+        {
+          "ClassName": "Ens.DTL.If",
+          "Disabled": false,
+          "Expanded": true,
+          "Condition": "$LENGTH(source.{IN1grp(k1).IN1})>5",
+          "True": [
+            {
+              "ClassName": "Ens.DTL.SubTransform",
+              "Disabled": false,
+              "Expanded": true,
+              "Class": "Demo.HL7v26.HL7v23.IN1ToIN1",
+              "TargetObj": "target.{IN1grp(k1).IN1}",
+              "SourceObj": "source.{IN1grp(k1).IN1}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ReadOnly": 0,
+  "Timestamp": "2025-12-22 16:04:28.537142",
+  "isSourceClassVDoc": true,
+  "isTargetClassVDoc": true
+}

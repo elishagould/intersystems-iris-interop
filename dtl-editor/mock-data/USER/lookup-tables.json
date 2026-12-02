@@ -1,0 +1,11 @@
+{
+  "lookupTables": [
+    "%IRIS_X12ReplyType",
+    "AdmissionLevelOfCare",
+    "FacilityCode3Alpha",
+    "FacilityCode4Digit",
+    "MaritalStatus",
+    "Race",
+    "Religion"
+  ]
+}

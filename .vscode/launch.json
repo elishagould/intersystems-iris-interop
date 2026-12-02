@@ -2,6 +2,33 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "DTL Preview: Mock API + Browser",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dtl-editor/preview.mjs",
+      "cwd": "${workspaceFolder}/dtl-editor",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "DTL Editor: (http://127\\.0\\.0\\.1:[0-9]+/\\S*)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "DTL Preview: Live API + Browser",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dtl-editor/preview.mjs",
+      "args": ["--live"],
+      "cwd": "${workspaceFolder}/dtl-editor",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "DTL Editor: (http://127\\.0\\.0\\.1:[0-9]+/\\S*)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
       "name": "Preview: Mock API + Browser",
       "type": "node",
       "request": "launch",
@@ -36,11 +63,19 @@
       "webRoot": "${workspaceFolder}/rule-editor"
     },
     {
-      "name": "Build Static UI",
+      "name": "Build Rule Editor Static UI",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/rule-editor/build.mjs",
       "cwd": "${workspaceFolder}/rule-editor",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Build DTL Editor Static UI",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dtl-editor/build.mjs",
+      "cwd": "${workspaceFolder}/dtl-editor",
       "skipFiles": ["<node_internals>/**"]
     },
     {

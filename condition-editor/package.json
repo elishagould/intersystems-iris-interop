@@ -1,0 +1,14 @@
+{
+  "name": "@intersystems/condition-editor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable metadata-driven condition expression editor",
+  "exports": {
+    ".": "./view.js",
+    "./model": "./model.js",
+    "./parser": "./parser.js",
+    "./index.css": "./index.css"
+  },
+  "files": ["view.js", "model.js", "parser.js", "index.css"],
+  "engines": { "node": ">=20" }
+}

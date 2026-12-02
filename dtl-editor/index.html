@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTL Editor</title>
+  <link rel="stylesheet" href="./node_modules/@intersystems/interop-finder/index.css">
+  <link rel="stylesheet" href="./node_modules/@intersystems/iris-auth/index.css">
+  <link rel="stylesheet" href="./node_modules/@intersystems/condition-editor/index.css">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>DTL Editor</h1></div>
+    <div class="environment"><span id="environment"></span><span id="namespace"></span><div id="account"></div></div>
+  </header>
+  <div class="document-bar">
+    <div class="document-title"><span>Transformation</span><strong id="transform-name">No transformation selected</strong></div>
+    <div class="document-actions">
+      <button id="undo" class="icon-button" type="button" title="Undo" aria-label="Undo" disabled></button>
+      <button id="redo" class="icon-button" type="button" title="Redo" aria-label="Redo" disabled></button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="new" class="button" type="button">New</button>
+      <button id="open" class="button" type="button" disabled>Open</button>
+      <button id="save" class="button" type="button" disabled>Save</button>
+      <button id="save-as" class="button" type="button" disabled>Save As</button>
+      <button id="compile" class="button" type="button" disabled>Compile</button>
+      <button id="test" class="button" type="button" disabled>Test</button>
+      <button id="export" class="button" type="button" disabled>Export JSON</button>
+    </div>
+  </div>
+  <p id="status" class="status" role="status">Loading transformations...</p>
+  <main id="workspace" class="workspace" hidden>
+    <section id="mapping-panel" class="mapping" aria-label="Message mapping">
+      <div class="mapping-header"><div><strong>Source</strong><span id="source-type"></span></div><div class="mapping-center">Message mapping</div><div><strong>Target</strong><span id="target-type"></span></div></div>
+      <div id="mapping-body" class="mapping-body">
+        <div id="source-tree" class="message-tree" aria-label="Source message structure"></div>
+        <div class="mapping-lines" aria-hidden="true"></div>
+        <div id="target-tree" class="message-tree" aria-label="Target message structure"></div>
+        <svg id="connections" class="mapping-overlay" role="group" aria-label="Mapping connections"></svg>
+      </div>
+    </section>
+    <div id="mapping-splitter" class="splitter mapping-splitter" role="separator" tabindex="0" aria-label="Resize mapping and actions" aria-controls="mapping-panel" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"></div>
+    <section id="actions-panel" class="actions-panel" aria-label="Transformation actions">
+      <div class="actions-header"><div><h2>Actions</h2><span id="action-count"></span></div><div class="action-tools">
+        <button id="move-up" class="icon-button" title="Move up" aria-label="Move up" disabled></button>
+        <button id="move-down" class="icon-button" title="Move down" aria-label="Move down" disabled></button>
+        <button id="move-out" class="icon-button" title="Move above parent" aria-label="Move above parent" disabled></button>
+        <button id="move-in" class="icon-button" title="Move into following action" aria-label="Move into following action" disabled></button>
+        <button id="remove" class="icon-button" title="Remove action" aria-label="Remove action" disabled></button>
+        <label class="add-action-label"><span class="visually-hidden">Action type</span><select id="add-type" aria-label="Action type">
+          <option value="" selected disabled hidden>-Add Action-</option>
+          <optgroup label="Assign Actions">
+            <option value="set" title="Add an assignment action">set</option>
+            <option value="clear" title="Add a clear action">clear</option>
+            <option value="remove" title="Add a remove action">remove</option>
+            <option value="append" title="Add an append action">append</option>
+            <option value="insert" title="Add an insert action">insert</option>
+          </optgroup>
+          <optgroup label="Conditional Actions">
+            <option value="if" title="Add an if block">if</option>
+            <option value="for each" title="Add a for each block">for each</option>
+            <option value="break" title="Add a break to exit a for each block or quit the transform">break</option>
+            <option value="switch" title="Add a switch block">switch</option>
+            <option value="case" title="Add a case condition in a switch block">case</option>
+          </optgroup>
+          <optgroup label="Advanced Actions">
+            <option value="code" title="Add a Code statement">code</option>
+            <option value="sql" title="Add an SQL statement">sql</option>
+            <option value="trace" title="Add a trace statement">trace</option>
+            <option value="subtransform" title="Add a call to another data transformation (a subtransformation)">subtransform</option>
+          </optgroup>
+          <optgroup label="Annotation Actions">
+            <option value="group" title="Add a block to display actions as a group">group</option>
+            <option value="comment" title="Add a comment">comment</option>
+          </optgroup>
+        </select></label>
+        <button id="add-after" class="button primary" type="button">Add after</button>
+        <button id="add-inside" class="button" type="button" disabled>Add inside</button>
+      </div></div>
+      <div class="action-scroll">
+        <div class="action-table-head" aria-hidden="true"><span>#</span><span>Action</span><span>Condition</span><span>Property</span><span>Value</span><span>Key / Transform</span></div>
+        <div id="actions" class="action-list"></div>
+      </div>
+    </section>
+    <div id="properties-splitter" class="splitter properties-splitter" role="separator" tabindex="0" aria-label="Resize action properties" aria-controls="properties-panel" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"></div>
+    <aside id="properties-panel" class="inspector" aria-label="Selected action"><div class="inspector-title"><h2>Action properties</h2><span id="action-type"></span></div><div id="properties" class="properties"><p>Select an action</p></div></aside>
+  </main>
+  <dialog id="condition-dialog" class="condition-dialog" aria-label="Condition editor">
+    <form method="dialog" id="condition-form">
+      <h2 id="expression-title">Condition Editor</h2>
+      <textarea id="condition-source" aria-label="Full expression" spellcheck="false"></textarea>
+      <p id="condition-loading" class="condition-loading" role="status">Loading functions...</p>
+      <div id="condition-content" class="condition-content"></div>
+      <div class="condition-footer"><button id="condition-cancel" class="button" type="button">Cancel</button><button id="condition-apply" class="button primary" type="submit" disabled>Apply</button></div>
+    </form>
+  </dialog>
+  <dialog id="new-dialog" class="condition-dialog workflow-dialog" aria-label="New transformation">
+    <form id="new-form">
+      <h2>New transformation</h2>
+      <div class="workflow-fields">
+        <label class="property-field">Class name<input id="new-name" required autocomplete="off" spellcheck="false"></label>
+        <label class="property-field">Source class<input id="new-source-class" required autocomplete="off" spellcheck="false"></label>
+        <label class="property-field">Source document type<input id="new-source-doc-type" autocomplete="off" spellcheck="false"></label>
+        <label class="property-field">Target class<input id="new-target-class" required autocomplete="off" spellcheck="false"></label>
+        <label class="property-field">Target document type<input id="new-target-doc-type" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p id="new-error" class="workflow-error" role="alert" hidden></p>
+      <div class="condition-footer"><button id="new-cancel" class="button" type="button">Cancel</button><button class="button primary" type="submit">Create</button></div>
+    </form>
+  </dialog>
+  <dialog id="save-as-dialog" class="condition-dialog workflow-dialog" aria-label="Save As">
+    <form id="save-as-form">
+      <h2>Save As</h2>
+      <div class="workflow-fields"><label class="property-field">Class name<input id="save-as-name" required autocomplete="off" spellcheck="false"></label></div>
+      <p id="save-as-error" class="workflow-error" role="alert" hidden></p>
+      <div class="condition-footer"><button id="save-as-cancel" class="button" type="button">Cancel</button><button class="button primary" type="submit">Save As</button></div>
+    </form>
+  </dialog>
+  <script src="./node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

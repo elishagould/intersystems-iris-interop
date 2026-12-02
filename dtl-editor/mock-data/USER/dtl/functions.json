@@ -1,0 +1,338 @@
+[
+  {
+    "name": "EnsLib.ITK.AdapterKit.ConvertUtil.Base64StreamToHL7",
+    "description": "Converts a stream holding the Base64 represetation of a\\r\\nPipe and Hat message into a HL7 message",
+    "argSpec": [
+      {
+        "name": "base64",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": -1
+  },
+  {
+    "name": "EnsLib.ITK.AdapterKit.ConvertUtil.Base64ToHL7",
+    "description": "Converts a string holding the Base64 representation of a\\r\\nPipe and Hat message into a HL7 message",
+    "argSpec": [
+      {
+        "name": "base64",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": -1
+  },
+  {
+    "name": "Example.Lib.Util.ExampleFunctionSet.CalculateAge",
+    "description": "",
+    "argSpec": [
+      {
+        "name": "hl7DoBDateTime",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "hl7DateTime",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": -1
+  },
+  {
+    "name": "..Contains",
+    "description": "Tests if the given <var>value<\\/var> contains the given <var>substring<\\/var>.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "substring",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..ConvertDateTime",
+    "description": "Takes string <var>value<\\/var> representing a date\\/time value in format <var>informat<\\/var> and converts it to\\r\\na date\\/time string in format <var>outformat<\\/var>. Any %f elements in <var>outformat<\\/var> will be replaced with\\r\\nthe <var>outf<\\/var> string. If the input string does not match <var>informat<\\/var>, it will be output unchanged.\\r\\nThe default for both input and output formats is ODBC format (%Q) in the server\\'s local timezone.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "informat",
+        "controlType": "text",
+        "defaultValue": "\\\"%Q\\\"",
+        "optional": true,
+        "isLookup": false
+      },
+      {
+        "name": "outformat",
+        "controlType": "text",
+        "defaultValue": "\\\"%Q\\\"",
+        "optional": true,
+        "isLookup": false
+      },
+      {
+        "name": "outf",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": true,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..CurrentDateTime",
+    "description": "Returns a string representing a date\\/time value in format <var>format<\\/var>. The default format is ODBC format (%Q) in the server\\'s local timezone.",
+    "argSpec": [
+      {
+        "name": "format",
+        "controlType": "text",
+        "defaultValue": "\\\"%Q\\\"",
+        "optional": true,
+        "isLookup": false
+      }
+    ],
+    "valuePos": -1
+  },
+  {
+    "name": "..DoesNotContain",
+    "description": "Tests if the given <var>value<\\/var> contains the given <var>substring<\\/var>.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "substring",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..DoesNotIntersectList",
+    "description": "Tests if the given source list, <var>value<\\/var>, does not contain any item that is contained in the target list, <var>items<\\/var>.\\r\\nSee IntersectsList() for description.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "items",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "SourceListSeparator",
+        "controlType": "text",
+        "defaultValue": "\\\"><\\\"",
+        "optional": true,
+        "isLookup": false
+      },
+      {
+        "name": "TargetListSeparator",
+        "controlType": "text",
+        "defaultValue": "\\\"><\\\"",
+        "optional": true,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..DoesNotMatch",
+    "description": "Tests if the given <var>value<\\/var> matches the <var>pattern<\\/var> given in the ? operator pattern syntax.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "pattern",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..DoesNotStartWith",
+    "description": "Tests if the given <var>value<\\/var> does not start with the string in <var>start<\\/var>.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "start",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..Exists",
+    "description": "Test if the key specified by <var>value<\\/var> is defined within the lookup table specified by <var>table<\\/var>.<br\\/>\\r\\nReturn true (1) if it is defined, and false (0) otherwise.",
+    "argSpec": [
+      {
+        "name": "table",
+        "controlType": "select",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": true
+      },
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 1
+  },
+  {
+    "name": "..SubString",
+    "description": "Returns a substring of a given <var>value<\\/var>; starting with position <var>start<\\/var> until position <var>end<\\/var>.\\r\\nEmpty <var>start<\\/var> will return <var>value<\\/var> irrespective of <var>end<\\/var>.\\r\\nSpecifying <var>start<\\/var> position and omitting <var>end<\\/var> position will return from <var>start<\\/var> to the end of the string.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "start",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": true,
+        "isLookup": false
+      },
+      {
+        "name": "end",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": true,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..ToLower",
+    "description": "Convert a string supplied in <var>value<\\/var> to lower case.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..ToUpper",
+    "description": "Convert a string supplied in <var>value<\\/var> to UPPER case.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "..Translate",
+    "description": "Takes string <var>value<\\/var>, translates each occurrance of a character\\r\\nin string <var>identifier<\\/var> to the character at the corresponding position in string\\r\\n<var>associator<\\/var> and returns the result.",
+    "argSpec": [
+      {
+        "name": "value",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": false,
+        "isLookup": false
+      },
+      {
+        "name": "identifier",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": true,
+        "isLookup": false
+      },
+      {
+        "name": "associator",
+        "controlType": "text",
+        "defaultValue": "\\\"\\\"",
+        "optional": true,
+        "isLookup": false
+      }
+    ],
+    "valuePos": 0
+  },
+  {
+    "name": "EnsLib.ITK.AdapterKit.ConvertUtil.XMLToHL7",
+    "description": "Converts from a XML string representing HL7 message into\\r\\na HL7 Message",
+    "argSpec": [
+      {
+        "name": "xml",
+        "controlType": "text",
+        "defaultValue": "",
+        "optional": false,
+        "isLookup": false
+      }
+    ],
+    "valuePos": -1
+  }
+]

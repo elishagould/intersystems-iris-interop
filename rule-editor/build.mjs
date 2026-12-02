@@ -7,6 +7,12 @@ const runtimeFiles = [
   "index.html", "app.js", "config.json", "preview.css", "packages",
   "node_modules/lucide/dist/umd/lucide.min.js",
   "node_modules/chevrotain/lib/chevrotain.mjs",
+  "node_modules/@intersystems/condition-editor/parser.js",
+  "node_modules/@intersystems/condition-editor/model.js",
+  "node_modules/@intersystems/condition-editor/view.js",
+  "node_modules/@intersystems/interop-finder/index.js",
+  "node_modules/@intersystems/interop-finder/model.js",
+  "node_modules/@intersystems/interop-finder/index.css",
   "node_modules/@intersystems/iris-auth/index.js",
   "node_modules/@intersystems/iris-auth/login.js",
   "node_modules/@intersystems/iris-auth/index.css"

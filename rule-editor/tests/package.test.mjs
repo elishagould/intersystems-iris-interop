@@ -14,7 +14,7 @@ test("IRIS archive contains a versioned IPM module and standalone installer, wit
   const result = await packageIris({ outputDirectory, version: "1.2.3" });
   const files = unzipSync(await readFile(result.archive));
   const prefix = "iris-interop-tools-1.2.3/";
-  for (const name of ["module.xml", "README.md", "src/InteropTools/Installer.cls", "web/index.html", "web/app.js", "web/packages/editor/index.js", "web/node_modules/@intersystems/iris-auth/index.js", "web/node_modules/lucide/dist/umd/lucide.min.js", "web/node_modules/chevrotain/lib/chevrotain.js"]) {
+  for (const name of ["module.xml", "README.md", "src/InteropTools/Installer.cls", "web/index.html", "web/app.js", "web/packages/editor/index.js", "web/node_modules/@intersystems/condition-editor/parser.js", "web/node_modules/@intersystems/condition-editor/model.js", "web/node_modules/@intersystems/condition-editor/view.js", "web/node_modules/@intersystems/interop-finder/index.js", "web/node_modules/@intersystems/interop-finder/model.js", "web/node_modules/@intersystems/interop-finder/index.css", "web/node_modules/@intersystems/iris-auth/index.js", "web/node_modules/lucide/dist/umd/lucide.min.js", "web/node_modules/chevrotain/lib/chevrotain.js"]) {
     assert.ok(files[`${prefix}${name}`], name);
   }
   const manifest = strFromU8(files[`${prefix}module.xml`]);
@@ -49,11 +49,11 @@ test("VS Code tasks and launchers target the renamed editor and real scripts", a
   const launch = JSON.parse(await readFile(resolve(root, "../.vscode/launch.json"), "utf8"));
   const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
   assert.equal(tasks.version, "2.0.0");
-  for (const task of tasks.tasks.filter(task => task.type === "npm")) {
+  for (const task of tasks.tasks.filter(task => task.type === "npm" && task.path === "rule-editor")) {
     assert.equal(task.path, "rule-editor");
     assert.ok(pkg.scripts[task.script], task.script);
   }
-  const previews = launch.configurations.filter(configuration => configuration.serverReadyAction);
+  const previews = launch.configurations.filter(configuration => configuration.serverReadyAction && configuration.program.includes("/rule-editor/"));
   assert.equal(previews.length, 2);
   for (const preview of previews) {
     const url = "http://127.0.0.1:5181/?%24NAMESPACE=USER";
