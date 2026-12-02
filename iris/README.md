@@ -2,7 +2,7 @@
 
 This package installs the Rule Editor and DTL Editor static browser applications,
 not an API server. It requires an IRIS instance that already provides the
-compatible `/api/interop-editors/v8` and `/api/interop-editors/v6` APIs and their
+compatible `//api/interop-editors/v6` and `/api/interop-editors/v6` APIs and their
 authentication routes. No mock data, mock servers, credentials or Node.js
 runtime are installed on IRIS.
 

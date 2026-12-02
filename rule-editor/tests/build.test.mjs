@@ -13,7 +13,7 @@ test("static builds include runtime configuration and libraries but exclude mock
     await access(join(output, file));
   }
   const config = JSON.parse(await readFile(join(output, "config.json"), "utf8"));
-  assert.equal(config.apiBase, "/api/interop-editors/v8");
+  assert.equal(config.apiBase, "//api/interop-editors/v6");
   const condition = await readFile(join(output, "packages/basic-builder/condition.js"), "utf8");
   assert.match(condition, /chevrotain\/lib\/chevrotain\.js/);
   assert.doesNotMatch(condition, /chevrotain\.mjs/);

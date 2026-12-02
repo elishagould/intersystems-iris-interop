@@ -13,7 +13,7 @@ import { createLoginController } from "@intersystems/iris-auth/login";
 let login;
 const authenticator = createAuthenticator({
   authBase: `${location.origin}/api/interop-editors`,
-  protectedUrls: [`${location.origin}/api/interop-editors/v8`],
+  protectedUrls: [`${location.origin}//api/interop-editors/v6`],
   storage: sessionStorage,
   onAuthenticationRequired: () => login.requestLogin()
 });
@@ -21,7 +21,7 @@ login = createLoginController({ authenticator, document });
 document.body.append(login.account, login.dialog);
 await login.ensureAuthenticated();
 const response = await authenticator.fetch(
-  `${location.origin}/api/interop-editors/v8/USER/rules`
+  `${location.origin}//api/interop-editors/v6/USER/rules`
 );
 ```
 

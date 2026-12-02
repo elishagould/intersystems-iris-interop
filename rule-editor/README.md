@@ -25,7 +25,7 @@ npm start -- --port 5180
 ## API Configuration
 
 All browser endpoints are defined in `packages/api/client.js`. Runtime
-`config.json` sets `apiBase` (default `/api/interop-editors/v8`) and the local
+`config.json` sets `apiBase` (default `/api/interop-editors/v6`) and the local
 preview's `defaultNamespace` (default `USER`). The page's `$NAMESPACE`
 parameter overrides that fallback; `rule` selects the initial business rule:
 
@@ -130,7 +130,7 @@ mock-data/
       status.json
 ```
 
-For example, GET `/api/interop-editors/v8/USER/bpl/message-classes` reads
+For example, GET `/api/interop-editors/v6/USER/bpl/message-classes` reads
 `mock-data/USER/bpl/message-classes.json`, and GET `/.../USER/rules/types` reads
 `mock-data/USER/rules/types/index.json`. Constraint-option POST uses the selected
 message class to find `constraint-options/<messageClass>.json`, falling back to

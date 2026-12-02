@@ -7,11 +7,11 @@ import { readFile } from "node:fs/promises";
 import { createNewRuleDefinition, createRuleExport } from "../packages/editor/save.js";
 
 test("API configuration uses the central base and URL namespace/rule parameters", () => {
-  assert.deepEqual(resolveApiConfig({ apiBase: "/api/interop-editors/v8", defaultNamespace: "USER" },
+  assert.deepEqual(resolveApiConfig({ apiBase: "//api/interop-editors/v6", defaultNamespace: "USER" },
     "https://example.test/editor/?$NAMESPACE=TEST&rule=Rules.Example"), {
-    apiBase: "https://example.test/api/interop-editors/v8", namespace: "TEST", rule: "Rules.Example"
+    apiBase: "https://example.test//api/interop-editors/v6", namespace: "TEST", rule: "Rules.Example"
   });
-  assert.equal(resolveApiConfig({ apiBase: "/api/interop-editors/v8", defaultNamespace: "USER" }, "https://example.test/editor/").namespace, "USER");
+  assert.equal(resolveApiConfig({ apiBase: "//api/interop-editors/v6", defaultNamespace: "USER" }, "https://example.test/editor/").namespace, "USER");
   assert.equal(resolveApiConfig({ apiBase: "/api" }, "https://example.test/?%24NAMESPACE=ENCODED").namespace, "ENCODED");
   assert.equal(resolveApiConfig({ apiBase: "/api" }, "https://example.test/?NAMESPACE=OLD&$NAMESPACE=CORRECT").namespace, "CORRECT");
   assert.throws(() => resolveApiConfig({ apiBase: "/api" }, "https://example.test/?NAMESPACE=OLD"), /\$NAMESPACE/);
@@ -22,7 +22,7 @@ test("API configuration uses the central base and URL namespace/rule parameters"
 test("all API endpoint paths and constraint POST are defined centrally", async () => {
   const calls = [];
   const signal = new AbortController().signal;
-  const api = createInteropApi({ apiBase: "https://example.test/api/interop-editors/v8", namespace: "USER" }, {
+  const api = createInteropApi({ apiBase: "https://example.test//api/interop-editors/v6", namespace: "USER" }, {
     fetchImpl: async (url, options) => { calls.push({ url, options }); return { ok: true, json: async () => ({}) }; }
   });
   await api.listRules(signal);
@@ -35,7 +35,7 @@ test("all API endpoint paths and constraint POST are defined centrally", async (
   await api.configItems(signal);
   await api.classPackages(signal);
   await api.transforms(signal);
-  assert.deepEqual(calls.map(call => call.url.replace("https://example.test/api/interop-editors/v8/USER/", "")), [
+  assert.deepEqual(calls.map(call => call.url.replace("https://example.test//api/interop-editors/v6/USER/", "")), [
     "rules", "rules/Rules.Example", "rules/types", "rules/context/Context.Class", "rules/types/Assist.Class",
     "rules/types/Assist.Class/constraint-options", "bpl/message-classes", "config-items", "class-packages", "transforms"
   ]);
@@ -71,7 +71,7 @@ test("the preview exposes every real API path through namespaced mock endpoints"
   const server = await startPreview({ port: 0 });
   context.after(() => new Promise(resolve => server.close(resolve)));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const config = resolveApiConfig({ apiBase: "/api/interop-editors/v8" }, `${origin}/?$NAMESPACE=USER&rule=RouterRule.TestRouterRules.TestRouterRulesSub`);
+  const config = resolveApiConfig({ apiBase: "//api/interop-editors/v6" }, `${origin}/?$NAMESPACE=USER&rule=RouterRule.TestRouterRules.TestRouterRulesSub`);
   const api = createInteropApi(config);
   const names = await api.listRules();
   assert.ok(names.includes(config.rule));
@@ -106,7 +106,7 @@ test("the preview exposes every real API path through namespaced mock endpoints"
 test("mock API routes can be disabled for live deployment testing", async context => {
   const server = await startPreview({ port: 0, mockApi: false });
   context.after(() => new Promise(resolve => server.close(resolve)));
-  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/interop-editors/v8/TEST/rules`);
+  const response = await fetch(`http://127.0.0.1:${server.address().port}//api/interop-editors/v6/TEST/rules`);
   assert.equal(response.status, 404);
 });
 
@@ -122,7 +122,7 @@ test("the browser entry point uses configured APIs rather than direct sample URL
 test("PUT and POST save rules in namespace-isolated mock storage and reject collisions and stale updates", async context => {
   const server = await startPreview({ port: 0 });
   context.after(() => new Promise(resolve => server.close(resolve)));
-  const apiBase = `http://127.0.0.1:${server.address().port}/api/interop-editors/v8`;
+  const apiBase = `http://127.0.0.1:${server.address().port}//api/interop-editors/v6`;
   const api = createInteropApi({ apiBase, namespace: "USER" });
   const other = createInteropApi({ apiBase, namespace: "OTHER" });
   const name = "RouterRule.TestRouterRules.TestRouterRulesSub";

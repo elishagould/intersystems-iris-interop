@@ -158,7 +158,7 @@ test("refresh scheduling uses server expiration and dispose cancels timers", asy
 });
 
 test("authentication configuration follows reverse-proxy/API origins and can be overridden centrally", () => {
-  const api = resolveApiConfig({ apiBase: "/gateway/api/interop-editors/v8" }, "https://iris.example/editor/?%24NAMESPACE=TEST");
+  const api = resolveApiConfig({ apiBase: "/gateway//api/interop-editors/v6" }, "https://iris.example/editor/?%24NAMESPACE=TEST");
   const config = resolveAuthenticationConfig({}, api);
   assert.equal(config.authBase, "https://iris.example/gateway/api/interop-editors");
   assert.equal(config.sessionInfoUrl, "https://iris.example/gateway/api/interop-editors/info");
@@ -169,7 +169,7 @@ test("authentication configuration follows reverse-proxy/API origins and can be 
 test("the mock server supports native login, refresh, authenticated API requests and logout", async context => {
   const server = await startPreview({ port: 0 });
   context.after(() => new Promise(resolve => server.close(resolve)));
-  const apiBase = `http://127.0.0.1:${server.address().port}/api/interop-editors/v8`;
+  const apiBase = `http://127.0.0.1:${server.address().port}//api/interop-editors/v6`;
   const auth = createAuthenticator({ authBase: apiBase.replace(/\/v8$/, ""), protectedUrls: [apiBase], setTimer: () => 1, clearTimer() {} });
   context.after(() => auth.dispose());
   assert.equal(await auth.initialize(), true);
