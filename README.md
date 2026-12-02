@@ -9,20 +9,36 @@ finder in [finder](finder/README.md). Rule and DTL conditions share the
 
 ## Screenshots
 
-These screenshots show the local mock preview with sample HL7 rule data; they
-do not show a live production namespace.
+These screenshots show local mock previews with sample Rule and DTL data. They
+do not show a live production namespace, and mock Test does not execute a DTL.
+
+### Rule Editor
 
 ![Rule editor overview](rule-editor/screenshots/01-rule-editor.png)
 
-*Editor, environment and user identity, rule selector, and command bars.*
+*Rule tree with editor identity and document commands.*
 
 ![Business rule selector](rule-editor/screenshots/02-rule-selector.png)
 
-*Searchable dropdown for the available sample rules.*
+*Searchable selector displaying the available sample rules.*
 
 ![Send action fields](rule-editor/screenshots/03-send-fields.png)
 
-*A selected send action with Transform displayed before Target.*
+*Selected send action with its `outbound` value visible.*
+
+### DTL Editor
+
+![DTL mapping workspace](dtl-editor/screenshots/01-dtl-editor.png)
+
+*Source and target message trees, mapping connectors, and nested actions.*
+
+![DTL selected SET action](dtl-editor/screenshots/02-dtl-set-action.png)
+
+*Selected SET action with its source-to-target mapping and editable properties.*
+
+![DTL test output](dtl-editor/screenshots/03-dtl-test-output.png)
+
+*Test dialog showing formatted HTML and raw HL7 output from the mock response.*
 
 ## VS Code
 

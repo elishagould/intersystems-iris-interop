@@ -64,7 +64,8 @@ transformation by its full class name.
 `npm run build` creates `dist/` without mock fixtures or the preview server.
 It enables authentication and removes the preview namespace fallback from the
 built config. Deploy behind the IRIS API origin and supply `$NAMESPACE`. The
-existing rule-editor IRIS package does not yet include this DTL editor.
+combined IRIS package includes this app at `/ui/interop/dtl-editor`; see the
+[installation guide](../iris/README.md).
 
 This is an initial editor, not full parity with the legacy or native editors.
 New and Save As create a transformation with POST `/dtl/{className}`; Save
@@ -72,8 +73,9 @@ updates it with PUT `/dtl/{className}`. Compile uses a bodyless (zero-length)
 PUT to `/dtl/compile/{className}`. Test loads supported inputs with GET
 `/dtl/test/{className}` and posts multipart form-data fields `inputMessage` and
 `extras` to the same route; responses provide `formatted` and `raw` outputs. The
-formatted HTML is displayed in a sandboxed frame, while raw output remains text.
-mock preview stores writes only in memory, performs structural validation for
+formatted HTML is sanitized and displayed in the output panel, while raw output
+remains text. Safe same-origin links in formatted output open in a new tab. Mock
+preview stores writes only in memory, performs structural validation for
 Compile, and does not execute transformations for Test. A live API must
 implement these routes before those operations are available against IRIS.
 Export JSON remains available as a local backup. Unknown fields in loaded action
