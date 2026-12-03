@@ -8,6 +8,6 @@
     "./login": "./login.js",
     "./index.css": "./index.css"
   },
-  "files": ["index.js", "login.js", "index.css"],
+  "files": ["index.js", "login.js", "index.css", "vscode.js"],
   "engines": { "node": ">=20" }
 }

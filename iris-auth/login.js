@@ -96,6 +96,8 @@ export function createLoginController({ authenticator, document, onSignedIn = ()
         error.hidden = false;
       }
     } finally {
+      attempt = undefined;
+      if (authenticator.state.authenticated && pending) finish(true);
       if (!disposed) { submit.disabled = false; username.disabled = password.disabled = false; }
     }
   });
@@ -109,11 +111,14 @@ export function createLoginController({ authenticator, document, onSignedIn = ()
   const unsubscribe = authenticator.subscribe(state => {
     user.textContent = state.authenticated ? state.user : "";
     action.textContent = state.authenticated ? "Sign Out" : "Sign In";
+    if (state.authenticated && pending && !attempt) finish(true);
   });
   return {
     account, dialog, requestLogin,
-    async ensureAuthenticated() {
-      if (await authenticator.initialize()) return true;
+    async ensureAuthenticated({ afterInitialize = () => {} } = {}) {
+      const initialized = await authenticator.initialize();
+      afterInitialize();
+      if (initialized || authenticator.state.authenticated) return true;
       if (await requestLogin()) return true;
       throw new AuthenticationError("Sign-in was cancelled.");
     },

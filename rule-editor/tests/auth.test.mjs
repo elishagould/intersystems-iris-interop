@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
 import { AuthenticationError, createAuthenticator } from "@intersystems/iris-auth";
 import { createLoginController } from "@intersystems/iris-auth/login";
 import { resolveApiConfig, resolveAuthenticationConfig } from "../packages/api/config.js";
@@ -11,6 +13,60 @@ const tokens = suffix => ({ access_token: `access-${suffix}`, refresh_token: `re
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const memoryStorage = () => { const data = new Map(); return { data, getItem: key => data.get(key), setItem: (key, value) => data.set(key, value), removeItem: key => data.delete(key) }; };
 function client(fetchImpl, extra = {}) { return createAuthenticator({ authBase: base, protectedUrls: [`${base}/v8`], fetchImpl, setTimer: () => 1, clearTimer() {}, ...extra }); }
+
+test("VS Code bridge sends compatibility early and accepts only parent authentication on the editor origin", async () => {
+  const source = await readFile(new URL("../../iris-auth/vscode.js", import.meta.url), "utf8");
+  const messages = [];
+  const listeners = new Map();
+  const parent = { postMessage: (message, origin) => messages.push({ ...message, origin }) };
+  const window = {
+    location: { search: "?VSCODE=1", href: "https://iris.example/ui/interop/dtl-editor/", origin: "https://iris.example" }, parent,
+    addEventListener: (type, listener) => listeners.set(type, listener),
+    removeEventListener: type => listeners.delete(type)
+  };
+  runInNewContext(source, { window, URL, URLSearchParams });
+  assert.deepEqual(messages, [{ direction: "vscode", type: "compatible", origin: "*" }]);
+  const received = [];
+  const auth = { login: async (username, password) => { received.push([username, password]); } };
+  const message = (sourceWindow, data) => listeners.get("message")({ source: sourceWindow, data });
+  message({}, { direction: "editor", type: "auth", username: "wrong", password: "fake" });
+  message(parent, { direction: "vscode", type: "auth", username: "wrong", password: "fake" });
+  message(parent, { direction: "editor", type: "auth", username: "Demo", password: "fake" });
+  window.irisVSCodeAuth.attach(auth, base);
+  assert.deepEqual(received, [["Demo", "fake"]]);
+  message(parent, { direction: "editor", type: "auth", username: "Next", password: "fake2" });
+  assert.deepEqual(received, [["Demo", "fake"], ["Next", "fake2"]]);
+  window.irisVSCodeAuth.dispose();
+  assert.equal(listeners.has("message"), false);
+});
+
+test("VS Code credentials are discarded when the authentication origin differs", async () => {
+  const source = await readFile(new URL("../../iris-auth/vscode.js", import.meta.url), "utf8");
+  const listeners = new Map();
+  const parent = { postMessage() {} };
+  const window = {
+    location: { search: "?VSCODE=1", href: "https://iris.example/", origin: "https://iris.example" }, parent,
+    addEventListener: (type, listener) => listeners.set(type, listener),
+    removeEventListener: type => listeners.delete(type)
+  };
+  runInNewContext(source, { window, URL, URLSearchParams });
+  listeners.get("message")({ source: parent, data: { direction: "editor", type: "auth", username: "Demo", password: "fake" } });
+  const calls = [];
+  window.irisVSCodeAuth.attach({ login: async (...args) => { calls.push(args); } }, "https://other.example/api");
+  assert.equal(listeners.has("message"), false);
+  window.irisVSCodeAuth.attach({ login: async (...args) => { calls.push(args); } }, base);
+  assert.deepEqual(calls, []);
+});
+
+test("VS Code bridge remains inactive outside an embedded VS Code editor", async () => {
+  const source = await readFile(new URL("../../iris-auth/vscode.js", import.meta.url), "utf8");
+  for (const search of ["", "?VSCODE=1"]) {
+    const window = { location: { search }, addEventListener() { assert.fail("unexpected listener"); } };
+    window.parent = search ? window : { postMessage() { assert.fail("unexpected handshake"); } };
+    runInNewContext(source, { window, URL, URLSearchParams });
+    assert.equal(window.irisVSCodeAuth, undefined);
+  }
+});
 
 test("native login uses user/password, stores tokens but not passwords and adds bearer headers", async () => {
   const storage = memoryStorage();
@@ -158,19 +214,25 @@ test("refresh scheduling uses server expiration and dispose cancels timers", asy
 });
 
 test("authentication configuration follows reverse-proxy/API origins and can be overridden centrally", () => {
-  const api = resolveApiConfig({ apiBase: "/gateway//api/interop-editors/v6" }, "https://iris.example/editor/?%24NAMESPACE=TEST");
+  const api = resolveApiConfig({ apiBase: "/gateway/api/interop-editors/v6" }, "https://iris.example/editor/?%24NAMESPACE=TEST");
   const config = resolveAuthenticationConfig({}, api);
   assert.equal(config.authBase, "https://iris.example/gateway/api/interop-editors");
   assert.equal(config.sessionInfoUrl, "https://iris.example/gateway/api/interop-editors/info");
   assert.deepEqual(config.protectedUrls, [api.apiBase]);
   assert.equal(resolveAuthenticationConfig({ auth: { enabled: false } }, api).enabled, false);
+  for (const version of [0, 6, 8, 12]) {
+    const versionedApi = { apiBase: `https://iris.example/gateway/v3/api/interop-editors/v${version}` };
+    assert.equal(resolveAuthenticationConfig({}, versionedApi).authBase, "https://iris.example/gateway/v3/api/interop-editors");
+  }
+  assert.equal(resolveAuthenticationConfig({}, { apiBase: "https://iris.example/api/v6beta" }).authBase, "https://iris.example/api/v6beta");
 });
 
 test("the mock server supports native login, refresh, authenticated API requests and logout", async context => {
   const server = await startPreview({ port: 0 });
   context.after(() => new Promise(resolve => server.close(resolve)));
-  const apiBase = `http://127.0.0.1:${server.address().port}//api/interop-editors/v6`;
-  const auth = createAuthenticator({ authBase: apiBase.replace(/\/v8$/, ""), protectedUrls: [apiBase], setTimer: () => 1, clearTimer() {} });
+  const apiBase = `http://127.0.0.1:${server.address().port}/api/interop-editors/v6`;
+  const { authBase } = resolveAuthenticationConfig({}, { apiBase });
+  const auth = createAuthenticator({ authBase, protectedUrls: [apiBase], setTimer: () => 1, clearTimer() {} });
   context.after(() => auth.dispose());
   assert.equal(await auth.initialize(), true);
   assert.equal(auth.state.user, "MockUser");
@@ -203,13 +265,15 @@ test("reusable login UI clears password input and resolves only after a successf
   };
   const calls = [];
   const state = { authenticated: false, user: "", mode: "anonymous" };
+  let subscriber;
+  let signedIn = 0;
   const auth = {
     state,
-    subscribe(callback) { callback(state); return () => {}; },
-    login: async (user, password) => { calls.push({ user, password }); state.authenticated = true; },
+    subscribe(callback) { subscriber = callback; callback(state); return () => {}; },
+    login: async (user, password) => { calls.push({ user, password }); state.authenticated = true; subscriber(state); },
     initialize: async () => false
   };
-  const ui = createLoginController({ authenticator: auth, document });
+  const ui = createLoginController({ authenticator: auth, document, onSignedIn() { signedIn++; } });
   const pending = ui.requestLogin();
   const input = label => nodes.find(node => node.getAttribute("aria-label") === label);
   input("Username").value = "TestUser";
@@ -220,6 +284,39 @@ test("reusable login UI clears password input and resolves only after a successf
   await submitted;
   assert.equal(await pending, true);
   assert.deepEqual(calls, [{ user: "TestUser", password: "fake-ui-password" }]);
+  assert.equal(signedIn, 1);
+  assert.equal(ui.dialog.open, false);
+  ui.destroy();
+});
+
+test("VS Code authentication closes a pending login dialog after initialization", async () => {
+  const nodes = [];
+  const document = { createElement(tagName) {
+    const node = {
+      tagName, children: [], events: new Map(),
+      append(...children) { this.children.push(...children); },
+      addEventListener(event, callback) { this.events.set(event, callback); },
+      setAttribute() {}, focus() {}, remove() {}, showModal() { this.open = true; }, close() { this.open = false; }
+    };
+    nodes.push(node);
+    return node;
+  } };
+  const state = { authenticated: false, user: "", mode: "anonymous" };
+  let subscriber;
+  let initialized = false;
+  const auth = {
+    state,
+    subscribe(callback) { subscriber = callback; callback(state); return () => {}; },
+    initialize: async () => { initialized = true; return false; }
+  };
+  const ui = createLoginController({ authenticator: auth, document });
+  const pending = ui.ensureAuthenticated({ afterInitialize() { assert.equal(initialized, true); } });
+  await Promise.resolve();
+  assert.equal(ui.dialog.open, true);
+  state.authenticated = true;
+  state.user = "VSCodeUser";
+  subscriber(state);
+  assert.equal(await pending, true);
   assert.equal(ui.dialog.open, false);
   ui.destroy();
 });

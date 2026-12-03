@@ -67,7 +67,7 @@ authenticated fetch to the API client.
 `config.json` centrally configures `auth.enabled` and `auth.refreshCushion`.
 Optional `auth.baseUrl`, `auth.sessionInfoUrl` and `auth.endpoints` override the
 native login/refresh/logout/revoke routes. By default the authentication base is
-the configured v8 API base without `/v8`, and session info is its `/info` route,
+the configured API base without its trailing numeric version, and session info is its `/info` route,
 so reverse-proxy prefixes follow the data API. Protected API/auth origins must
 match. Do not put usernames, passwords or tokens into configuration.
 
@@ -82,7 +82,8 @@ The optional account/sign-in UI belongs to the package and can be reused by othe
 apps. Run `npm pack` from the package folder to distribute it independently.
 The static build includes its installed runtime files automatically.
 
-`npm start` serves mock routes at those exact paths, backed by `mock-data/`.
+`npm start` serves mock routes backed by `mock-data/`. The mock accepts any
+numeric API version, such as `/v6` or `/v12`, as well as an unversioned path.
 The browser never reads fixtures directly. Only namespaces with their own data
 directory are available; the demo namespace is `USER`. Unknown namespaces return
 404 instead of silently inheriting demo rules. Rule types and class packages

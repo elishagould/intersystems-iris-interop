@@ -743,9 +743,9 @@ try {
     element("account").append(login.account);
     document.body.append(login.dialog);
     authenticator.subscribe(auth => { workspace.hidden = !auth.authenticated; });
-    await login.ensureAuthenticated();
+    await login.ensureAuthenticated({ afterInitialize: () => window.irisVSCodeAuth?.attach(authenticator, authBase) });
     fetchImpl = authenticator.fetch;
-    window.addEventListener("pagehide", event => { if (!event.persisted) { login.destroy(); authenticator.dispose(); } }, { once: true });
+    window.addEventListener("pagehide", event => { if (!event.persisted) { window.irisVSCodeAuth?.dispose(); login.destroy(); authenticator.dispose(); } }, { once: true });
   }
   api = createDtlApi({ apiBase: apiBase.href, namespace: namespace.trim() }, { fetchImpl });
   workflow = createEditorWorkflow({

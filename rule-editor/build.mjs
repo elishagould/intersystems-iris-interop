@@ -16,6 +16,7 @@ const runtimeFiles = [
   "node_modules/@intersystems/interop-finder/model.js",
   "node_modules/@intersystems/interop-finder/index.css",
   "node_modules/@intersystems/iris-auth/index.js",
+  "node_modules/@intersystems/iris-auth/vscode.js",
   "node_modules/@intersystems/iris-auth/login.js",
   "node_modules/@intersystems/iris-auth/index.css"
 ];

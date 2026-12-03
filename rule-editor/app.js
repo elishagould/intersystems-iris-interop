@@ -216,9 +216,9 @@ try {
       if (state.authenticated) principal = state.user;
     });
     api = createInteropApi(apiConfig, { fetchImpl: authenticator.fetch });
-    await loginController.ensureAuthenticated();
+    await loginController.ensureAuthenticated({ afterInitialize: () => window.irisVSCodeAuth?.attach(authenticator, authConfig.authBase) });
     window.addEventListener("pagehide", event => {
-      if (!event.persisted) { loginController.destroy(); authenticator.dispose(); }
+      if (!event.persisted) { window.irisVSCodeAuth?.dispose(); loginController.destroy(); authenticator.dispose(); }
     }, { once: true });
   } else api = createInteropApi(apiConfig);
   workflow = createEditorWorkflow({

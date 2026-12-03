@@ -4,7 +4,7 @@ const fixtures = new URL("./mock-data/", import.meta.url);
 const readJSON = async (namespace, path) => JSON.parse(await readFile(new URL(`${encodeURIComponent(namespace)}/${path}`, fixtures), "utf8"));
 
 export async function createMockApi(apiBase) {
-  const prefix = new URL(apiBase, "http://localhost").pathname.replace(/\/+$/, "");
+  const prefix = new URL(apiBase, "http://localhost").pathname.replace(/\/+$/, "").replace(/\/v\d+$/, "");
   const namespaces = new Map();
   async function namespaceData(namespace) {
     if (!namespaces.has(namespace)) {
@@ -36,9 +36,10 @@ export async function createMockApi(apiBase) {
   return async function handle(request, response) {
     const pathname = new URL(request.url, "http://localhost").pathname;
     if (pathname !== prefix && !pathname.startsWith(`${prefix}/`)) return false;
+    const resourcePath = pathname.slice(prefix.length).replace(/^\/v\d+(?=\/|$)/, "");
     const head = request.method === "HEAD";
     try {
-      const [rawNamespace, ...parts] = pathname.slice(prefix.length + 1).split("/").map(decodeURIComponent);
+      const [rawNamespace, ...parts] = resourcePath.slice(1).split("/").map(decodeURIComponent);
       if (!rawNamespace?.trim() || !/^[%A-Za-z_][\w%-]*$/.test(rawNamespace)) { send(response, 400, { error: "Invalid namespace." }, head); return true; }
       const namespace = rawNamespace.toUpperCase();
       const route = parts.join("/");

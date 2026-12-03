@@ -62,6 +62,18 @@ application state on sign-out/user changes. Dialog passwords are cleared after
 submission and close. Call the controller's `destroy` and authenticator's
 `dispose` when removing the application.
 
+## VS Code Embedding
+
+Load `vscode.js` as a classic script in the page head before the editor starts.
+When `VSCODE` is present and the page is embedded, it announces compatibility
+to the parent and accepts `direction: "editor", type: "auth"` credentials only
+from that parent. After session initialization, attach the authenticator with
+`window.irisVSCodeAuth?.attach(authenticator, authBase)`. Credentials are used
+only when the authentication endpoint shares the page origin; they are not saved.
+Destroy the bridge with `window.irisVSCodeAuth?.dispose()` on page teardown.
+This bridge handles authentication only; editor document events and read-only
+behavior require separate VS Code integration.
+
 ## Distribute
 
 From this directory:

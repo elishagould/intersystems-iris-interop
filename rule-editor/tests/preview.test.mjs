@@ -45,7 +45,7 @@ test("serves the standalone page, modules and mock fixtures without IRIS", async
   assert.match(constraintOptions.headers.get("content-type"), /application\/json/);
   assert.ok(Array.isArray((await constraintOptions.json()).constraintOptions));
   assert.equal((await fetch(`${base}/missing`)).status, 404);
-  assert.equal((await fetch(`${base}//api/interop-editors/v6/USER/rules`, { method: "PUT", body: "{}" })).status, 405);
+  assert.equal((await fetch(`${base}/api/interop-editors/v6/USER/rules`, { method: "PUT", body: "{}" })).status, 405);
   const head = await fetch(base, { method: "HEAD" });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), "");

@@ -9,11 +9,11 @@ test("static builds include runtime configuration and libraries but exclude mock
   const temporary = await mkdtemp(join(tmpdir(), "rule-editor-build-"));
   context.after(() => rm(temporary, { recursive: true, force: true }));
   const output = await buildStatic(join(temporary, "dist"));
-  for (const file of ["index.html", "app.js", "packages/api/client.js", "packages/editor/index.js", "node_modules/@intersystems/condition-editor/parser.js", "node_modules/@intersystems/condition-editor/model.js", "node_modules/@intersystems/condition-editor/view.js", "node_modules/@intersystems/editor-workflows/index.js", "node_modules/@intersystems/interop-finder/index.js", "node_modules/@intersystems/interop-finder/model.js", "node_modules/@intersystems/interop-finder/index.css", "packages/basic-builder/index.css", "node_modules/lucide/dist/umd/lucide.min.js", "node_modules/chevrotain/lib/chevrotain.js", "node_modules/@intersystems/iris-auth/index.js", "node_modules/@intersystems/iris-auth/login.js", "node_modules/@intersystems/iris-auth/index.css"]) {
+  for (const file of ["index.html", "app.js", "packages/api/client.js", "packages/editor/index.js", "node_modules/@intersystems/condition-editor/parser.js", "node_modules/@intersystems/condition-editor/model.js", "node_modules/@intersystems/condition-editor/view.js", "node_modules/@intersystems/editor-workflows/index.js", "node_modules/@intersystems/interop-finder/index.js", "node_modules/@intersystems/interop-finder/model.js", "node_modules/@intersystems/interop-finder/index.css", "packages/basic-builder/index.css", "node_modules/lucide/dist/umd/lucide.min.js", "node_modules/chevrotain/lib/chevrotain.js", "node_modules/@intersystems/iris-auth/index.js", "node_modules/@intersystems/iris-auth/login.js", "node_modules/@intersystems/iris-auth/vscode.js", "node_modules/@intersystems/iris-auth/index.css"]) {
     await access(join(output, file));
   }
   const config = JSON.parse(await readFile(join(output, "config.json"), "utf8"));
-  assert.equal(config.apiBase, "//api/interop-editors/v6");
+  assert.equal(config.apiBase, "/api/interop-editors/v6");
   const condition = await readFile(join(output, "packages/basic-builder/condition.js"), "utf8");
   assert.match(condition, /chevrotain\/lib\/chevrotain\.js/);
   assert.doesNotMatch(condition, /chevrotain\.mjs/);

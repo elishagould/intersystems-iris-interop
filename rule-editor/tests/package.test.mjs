@@ -32,7 +32,7 @@ test("IRIS archive contains a versioned IPM module and standalone installer, wit
   assert.match(manifest, /Url="\/ui\/interop\/dtl-editor"/);
   assert.match(manifest, /PasswordAuthEnabled="1" UnauthenticatedEnabled="0"/);
   const config = JSON.parse(strFromU8(files[`${prefix}web/config.json`]));
-  assert.equal(config.apiBase, "//api/interop-editors/v6");
+  assert.equal(config.apiBase, "/api/interop-editors/v6");
   assert.equal(config.auth.enabled, true);
   assert.equal(Object.hasOwn(config, "defaultNamespace"), false);
   const dtlConfig = JSON.parse(strFromU8(files[`${prefix}web/dtl-editor/config.json`]));
